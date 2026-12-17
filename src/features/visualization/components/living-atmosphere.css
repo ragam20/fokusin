@@ -1,0 +1,144 @@
+/* Match the background image's crop, including its offscreen portion on mobile. */
+.atmosphere {
+  position: absolute;
+  top: 0;
+  left: var(--planet-anchor);
+  translate: calc(-1 * var(--planet-anchor)) 0;
+  width: var(--planet-width);
+  height: var(--planet-height);
+  overflow: clip;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+.orbital-glow {
+  position: absolute;
+  inset: 0 30% 13% 0;
+  opacity: .65;
+  background: radial-gradient(ellipse, #0571e761, transparent 70%);
+  animation: orbital-breath 9s ease-in-out infinite;
+}
+@keyframes orbital-breath {
+  0%, 100% { opacity: .5; transform: scale(.92); }
+  48% { opacity: .94; transform: scale(1.09); }
+}
+
+.aurora {
+  position: absolute;
+  inset: 0 0 26%;
+  opacity: .55;
+  transition: opacity 1.8s;
+  mask-image: linear-gradient(transparent, black 17%, black 75%, transparent);
+}
+[data-mode='shortBreak'] .aurora { opacity: .83; }
+[data-mode='longBreak'] .aurora { opacity: .72; }
+[data-status='running'][data-mode='focus'] .aurora { opacity: .42; }
+.aurora-ribbon, .aurora-veil {
+  position: absolute;
+  inset: 0 -14% 12%;
+  background: url('../../../assets/images/aurora.svg') center / 100% 100% no-repeat;
+  mask-image: linear-gradient(90deg, black 12%, #0003 39%, #000a 59%, black 90%);
+  opacity: .52;
+  animation: northern-lights 24s ease-in-out -4s infinite;
+}
+.aurora-veil {
+  inset: 19% -20% -3%;
+  scale: -1 1;
+  opacity: .32;
+  animation: northern-lights 33s ease-in-out -18s infinite reverse;
+}
+@keyframes northern-lights {
+  0%, 100% { transform: translate(-7%, -5%) skewY(4deg) scaleY(.92); }
+  37% { transform: translate(6%, 9%) skewY(-5deg) scaleY(1.13); }
+  73% { transform: translate(1%, -8%) skewY(-1deg) scaleY(.79); }
+}
+
+/* The rim mask occupies rows 610–870 of the 1672 × 941 planet image. */
+.horizon-light {
+  position: absolute;
+  top: 64.825%;
+  width: 100%;
+  height: 27.63%;
+  mask: url('../../../assets/images/horizon-mask.svg') center / 100% 100% no-repeat;
+}
+.horizon-light > div {
+  position: absolute;
+  left: 0;
+  height: 100%;
+  width: 39%;
+  background: linear-gradient(90deg, transparent, #2482ff88 24%, #95faff 58%, transparent);
+}
+.rim-flow {
+  transform: translateX(18%);
+  opacity: .8;
+  animation: horizon-current 15s linear -3s infinite;
+}
+.rim-reflection {
+  transform: translateX(144%);
+  opacity: .6;
+  animation: horizon-current 19s linear -5s infinite reverse;
+}
+.horizon-light .rim-wave {
+  opacity: 0;
+  background: linear-gradient(90deg, transparent, #3f9bff, white 68%, transparent);
+}
+@keyframes horizon-current {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(260%); }
+}
+
+.sunlight {
+  position: absolute;
+  left: 14.8%;
+  top: 77.9%;
+  width: 56%;
+  height: 50%;
+  translate: -50% -50%;
+  opacity: .76;
+  transition: opacity 1.2s, scale 1.2s;
+}
+[data-status='running'] .sunlight {
+  opacity: 1;
+  scale: 1.14;
+}
+[data-status='paused'] .sunlight { opacity: .52; }
+.solar-halo, .solar-rays, .solar-flare {
+  position: absolute;
+  inset: 0;
+}
+.solar-halo {
+  opacity: .62;
+  background: radial-gradient(ellipse, #c7fcff 0%, #42ceffc4 7%, #0b70ef6e 26%, transparent 67%);
+  animation: solar-bloom 7.6s ease-in-out infinite;
+}
+.solar-rays {
+  opacity: .55;
+  background: conic-gradient(from 230deg, transparent 3%, #56cfff87 4%, transparent 6% 13%,
+    #2ba0ff70 15%, transparent 17% 27%, #68e1ff66 29%, transparent 31% 42%,
+    #1f99ff88 45%, transparent 49% 53%, #8deaff8c 54%, transparent 56%);
+  mask-image: radial-gradient(ellipse, black 1%, transparent 61%);
+  animation: solar-rays 9.5s ease-in-out infinite;
+}
+.solar-flare {
+  opacity: .7;
+  background: radial-gradient(ellipse 50% .55%, white, #5deaffb0 34%, transparent),
+    radial-gradient(ellipse 42% 2%, #4abcffbf, transparent);
+  animation: flare-length 6.4s ease-in-out infinite;
+}
+@keyframes solar-bloom {
+  0%, 100% { transform: scale(.7); opacity: .48; }
+  40% { transform: scale(1.18); opacity: .92; }
+  72% { transform: scale(.94); opacity: .62; }
+}
+@keyframes solar-rays {
+  0%, 100% { transform: rotate(-8deg) scale(.9); opacity: .48; }
+  52% { transform: rotate(9deg) scale(1.14); opacity: .94; }
+}
+@keyframes flare-length {
+  0%, 100% { transform: scaleX(.55); opacity: .54; }
+  45% { transform: scaleX(1.12); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .aurora-veil, .rim-reflection { display: none; }
+  .solar-rays { inset: 12%; }
+}

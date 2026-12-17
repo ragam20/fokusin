@@ -1,0 +1,126 @@
+.planet-scene {
+  position: absolute;
+  inset: 0;
+  isolation: isolate;
+  background-position: var(--planet-anchor) top;
+  background-size: var(--planet-width) var(--planet-height);
+  background-repeat: no-repeat;
+  transition: filter 1.8s;
+}
+.planet-scene::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#02081933, transparent 52%, #02071615 80%, #03091970);
+}
+[data-mode='shortBreak'] [data-planet='earth'] { filter: hue-rotate(53deg) saturate(.8); }
+[data-mode='longBreak'] [data-planet='earth'] { filter: hue-rotate(40deg) brightness(.78); }
+[data-mode='shortBreak'] .planet-scene:not([data-planet='earth']) { filter: saturate(.85); }
+[data-mode='longBreak'] .planet-scene:not([data-planet='earth']) { filter: brightness(.78); }
+
+[data-planet]:not([data-planet='earth']) .aurora { opacity: .24; }
+[data-planet='moon'] .atmosphere { filter: saturate(.4); }
+[data-planet='moon'] .sunlight { left: 0; top: 76%; width: 42%; }
+[data-planet='moon'] .horizon-light, [data-planet='mars'] .horizon-light {
+  top: 65%;
+  height: 19%;
+  rotate: -2deg;
+  mask: linear-gradient(transparent, #0006 48%, transparent);
+}
+[data-planet='moon'] .horizon-light::before,
+[data-planet='mars'] .horizon-light::before {
+  content: '';
+  position: absolute;
+  inset: 0 -10%;
+  background-image: radial-gradient(white 1px, transparent 1.6px),
+    radial-gradient(#b2eaff 1px, transparent 2px);
+  background-size: 49px 37px, 87px 73px;
+  animation: dust-flow 14s linear infinite alternate;
+}
+@keyframes dust-flow { to { transform: translate(7%, -18%); } }
+
+[data-planet='mars'] .atmosphere { filter: hue-rotate(180deg) saturate(1.35); }
+[data-planet='mars'] .sunlight { left: 10.2%; top: 79.5%; }
+[data-planet='mars'] .horizon-light { top: 71%; rotate: 0deg; }
+[data-planet='mars'] .horizon-light::before { animation-duration: 6s; }
+[data-planet='jupiter'] .atmosphere { filter: hue-rotate(197deg); }
+[data-planet='jupiter'] .horizon-light { top: 44%; height: 30%; }
+[data-planet='jupiter'] .sunlight { left: 16%; top: 83%; width: 36%; height: 22%; }
+[data-planet='jupiter'] .solar-rays, [data-planet='jupiter'] .solar-flare { display: none; }
+[data-planet='jupiter'] .solar-halo { animation: cloud-light 8s ease-in-out infinite; }
+@keyframes cloud-light {
+  0%, 57%, 100% { opacity: .05; }
+  65% { opacity: .65; }
+  73% { opacity: .18; }
+  82% { opacity: .38; }
+}
+[data-planet='saturn'] .atmosphere { filter: hue-rotate(65deg); }
+[data-planet='saturn'] .sunlight { left: 51%; top: 67.5%; width: 42%; }
+[data-planet='saturn'] .horizon-light {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  mask: linear-gradient(transparent 35%, black 55%, transparent 98%);
+  clip-path: polygon(0 50%, 100% 93%, 100% 100%, 0 59%);
+}
+[data-planet='saturn'] .horizon-light > div {
+  background: linear-gradient(90deg, transparent, #ffd8f0b8, transparent);
+}
+[data-planet='jupiter']::before, [data-planet='saturn']::before {
+  background: linear-gradient(#060c1d55, transparent 34%, #05091877 70%, #05091844);
+}
+@media (max-width: 900px) {
+  [data-planet='mars'] { --planet-anchor: 9%; }
+  [data-planet='jupiter'] { --planet-anchor: 5%; }
+  [data-planet='saturn'] { --planet-anchor: 50%; }
+  [data-planet='moon'] { --planet-anchor: 13%; }
+}
+
+.warp {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse, #b0faff77, #45aaff33 32%, transparent 70%);
+  animation: warp 1.8s ease-in-out both;
+}
+.warp i {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 1px;
+  width: 15vmax;
+  transform-origin: 0 50%;
+  background: linear-gradient(90deg, transparent, #a2eeff 85%, white);
+  animation: streak .83s ease-in both;
+}
+@keyframes warp {
+  0%, 100% { opacity: 0; }
+  45% { opacity: 1; }
+}
+@keyframes streak {
+  from { transform: translateX(3vmin) scaleX(.01); opacity: 0; }
+  35% { opacity: 1; }
+  to { transform: translateX(67vmax) scaleX(2); opacity: 0; }
+}
+.shell:has(.warp) .orbits { animation: departure .5s ease-out; }
+@keyframes departure { 50% { filter: drop-shadow(0 0 16px var(--accent)); } }
+.arrival-status {
+  position: fixed;
+  z-index: 32;
+  bottom: 22px;
+  left: 50%;
+  translate: -50% 0;
+  pointer-events: none;
+}
+.arrival-status > div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: #081325ef;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  width: max-content;
+  max-width: 90vw;
+  box-shadow: 0 6px 36px #04091866;
+}
+.arrival-status small { margin: 3px 0 0; font: 12px var(--font-sans); }

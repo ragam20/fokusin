@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1672" height="260" viewBox="0 610 1672 260" preserveAspectRatio="none">
+  <defs>
+    <path id="rim" d="M-50 792 Q836 598 1722 790"/>
+    <filter id="air" x="-5%" width="110%" y="-100%" height="300%">
+      <feGaussianBlur stdDeviation="18"/>
+    </filter>
+    <filter id="edge" x="-5%" width="110%" y="-50%" height="200%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+  </defs>
+  <g fill="none" stroke="white">
+    <use href="#rim" stroke-width="48" opacity=".62" filter="url(#air)"/>
+    <use href="#rim" stroke-width="12" filter="url(#edge)"/>
+    <use href="#rim" transform="translate(0 22)" stroke-width="24" opacity=".36" filter="url(#air)"/>
+  </g>
+</svg>

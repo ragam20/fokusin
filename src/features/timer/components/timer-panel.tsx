@@ -1,10 +1,11 @@
 import { RotateCcw, SkipForward, Play, Pause, Crosshair, Coffee, Moon } from 'lucide-react'
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { control, useStore } from '@/app/store'
 import type { useTimer } from '@/features/timer/hooks/use-timer'
 import { modes } from '@/features/timer/utils/engine'
 import { Reactor } from '@/features/visualization/components/reactor'
+import { LaunchSmoke, type LaunchAction } from './launch-smoke'
 import './timer-controls.css'
 
 const labels = { focus: 'Focus', shortBreak: 'Short break', longBreak: 'Long break' }
@@ -21,6 +22,7 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
   const { mode, status, cycleFocusSessions: count } = timer
   const running = status === 'running'
   const flash = useRef<HTMLSpanElement>(null)
+  const [burst, setBurst] = useState<{ id: number; action: LaunchAction } | null>(null)
   const action = running ? 'Pause' : status === 'paused' ? 'Resume' : 'Start'
   const active = tasks.find((t) => t.id === activeId)
   const state = running ? (mode === 'focus' ? 'Focusing' : 'Resting') : status === 'paused' ? 'Paused' : 'Ready'
@@ -109,14 +111,19 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
           aria-label={action}
           whileTap={reduced ? undefined : { scale: 0.96 }}
           whileHover={reduced ? undefined : { y: -2 }}
-          onClick={() => {
+          onClick={(event) => {
             void control(running ? 'pause' : 'start')
-            if (!reduced) flash.current?.animate(
+            if (reduced) return
+            setBurst({ id: event.timeStamp, action })
+            flash.current?.animate(
               { transform: ['translateX(-120%)', 'translateX(120%)'] },
               { duration: 400, easing: 'ease-out' },
             )
           }}
         >
+          {burst && (
+            <LaunchSmoke key={burst.id} action={burst.action} onFinish={() => setBurst(null)} />
+          )}
           <span className="launch-face" aria-hidden="true">
             <span className="launch-flash" ref={flash} />
             <AnimatePresence initial={false}>

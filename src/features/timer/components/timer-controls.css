@@ -42,6 +42,13 @@
 .launch:hover { background: transparent; }
 .launch:hover .launch-face::before, .launch:hover .launch-face::after { opacity: .72; }
 .launch:hover .launch-face { filter: brightness(1.1); }
+.launch-vapor {
+  filter: blur(2px);
+  background:
+    radial-gradient(ellipse at 38% 48%, #ffffffab, transparent 48%),
+    radial-gradient(ellipse at 63% 58%, var(--light), transparent 55%),
+    radial-gradient(ellipse, var(--accent), transparent 70%);
+}
 .launch-flash {
   position: absolute;
   inset: 0;

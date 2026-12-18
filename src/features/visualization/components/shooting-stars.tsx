@@ -75,7 +75,7 @@ export function ShootingStars({ mode, status, pulse }: Props) {
   }, [cadence, pulse])
 
   return (
-    <div className="starfield" ref={sky}>
+    <div className="pointer-events-none absolute inset-0 overflow-hidden [@media(max-width:600px)]:opacity-70" ref={sky}>
       {Array.from({ length: 24 }, (_, i) => (
         <i key={i} className="twinkle" style={{
           left: (i * 37 + 4) % 99 + '%',

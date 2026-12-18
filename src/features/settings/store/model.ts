@@ -7,6 +7,7 @@ export const defaults = {
   autoFocus: false,
   sound: true,
   three: true,
+  spaceEvents: true,
   reduce: false,
 }
 export type Settings = typeof defaults
@@ -17,7 +18,7 @@ export function restoreSettings(input: Partial<Settings> | null): Settings {
     const v = input?.[k]
     if (v && Number.isInteger(v) && v > 0 && v <= limits[k]) result[k] = v
   }
-  for (const k of ['autoBreak', 'autoFocus', 'sound', 'three', 'reduce'] as const) {
+  for (const k of ['autoBreak', 'autoFocus', 'sound', 'three', 'spaceEvents', 'reduce'] as const) {
     const v = input?.[k]
     if (typeof v === 'boolean') result[k] = v
   }

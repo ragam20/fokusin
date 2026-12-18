@@ -1,6 +1,6 @@
 export function EmptyOrbit() {
   return (
-    <svg className="illustration" viewBox="-105 -65 210 130" fill="none" aria-hidden="true">
+    <svg className="mx-auto mb-4 w-[110px] text-accent drop-shadow-[0_0_16px_color-mix(in_srgb,var(--accent)_35%,transparent)]" viewBox="-105 -65 210 130" fill="none" aria-hidden="true">
       <defs>
         <radialGradient id="planet" cx=".28" cy=".18" r=".85">
           <stop stopColor="#ebfbff" />
@@ -19,7 +19,7 @@ export function EmptyOrbit() {
         <path d="M-58-42v12m-6-6h12M58 27v8m-4-4h8M84-19v6m-3-3h6" />
         <path d="M-81-7h2M-38 44h2M12-48h2M39 52h2M-96 21h2M95 6h2" strokeWidth="2" />
       </g>
-      <g className="mini-planet">
+      <g className="animate-[drift_8s_ease-in-out_infinite_alternate]">
         <g transform="rotate(-24)">
           <ellipse rx="91" ry="25" stroke="currentColor" opacity=".55" strokeDasharray="1 5" />
           <ellipse rx="74" ry="17" stroke="url(#rings)" opacity=".55" />

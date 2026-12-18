@@ -71,8 +71,8 @@ export function SpaceshipCursor() {
   }, [x, y])
 
   return (
-    <div className="ship-cursor-layer" aria-hidden="true">
-      <motion.div ref={engine} className="ship-engine" hidden style={{ x, y, rotate: 45 }}>
+    <div className="pointer-events-none fixed inset-0 z-[100] overflow-clip" aria-hidden="true">
+      <motion.div ref={engine} className="ship-engine absolute top-0 left-0 size-0" hidden style={{ x, y, rotate: 45 }}>
         <i ref={plume} />
         <b ref={spark} />
       </motion.div>

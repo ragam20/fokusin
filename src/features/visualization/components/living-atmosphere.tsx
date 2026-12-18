@@ -44,8 +44,8 @@ export function LivingAtmosphere({ mode, status, pulse, reduced }: Props) {
   }, [pulse, reduced])
 
   return (
-    <div className="atmosphere" ref={layer}>
-      <div className="orbital-glow" />
+    <div className="atmosphere mix-blend-screen" ref={layer}>
+      <div className="orbital-glow absolute left-0 top-0 right-[30%] bottom-[13%] opacity-65" />
       <div className="aurora">
         <div className="aurora-ribbon" />
         <div className="aurora-veil" />

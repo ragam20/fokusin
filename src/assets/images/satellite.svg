@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 78">
+  <defs>
+    <linearGradient id="metal" x2="0" y2="1">
+      <stop stop-color="#fff"/><stop offset=".38" stop-color="#97bfe3"/>
+      <stop offset=".52" stop-color="#384f6e"/><stop offset="1" stop-color="#071328"/>
+    </linearGradient>
+    <pattern id="cells" width="10" height="8" patternUnits="userSpaceOnUse">
+      <rect width="10" height="8" fill="#193463" stroke="#79baff" stroke-width=".8"/>
+    </pattern>
+  </defs>
+  <g transform="rotate(-17 70 39)">
+    <path stroke="url(#metal)" stroke-width="4" d="M36 38l68 1"/>
+    <path fill="url(#cells)" stroke="#96bbdb" d="M4 26h49v24H4zm83 0h49v24H87z"/>
+    <rect x="58" y="21" width="24" height="34" rx="3" fill="url(#metal)"/>
+    <path stroke="#b9dfff" stroke-width="2" d="M70 15V4m-6 45v14m12-14v14"/>
+    <path fill="url(#metal)" d="M50 9q20 31 40 0l-20 4zM58 60h24v5H58z"/>
+    <circle cx="70" cy="3" r="2" fill="#fff"/>
+    <path stroke="#fbc57d" stroke-width="4" d="M59 45h22"/>
+  </g>
+</svg>

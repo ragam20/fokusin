@@ -86,7 +86,7 @@ function Orbit({ status, mode, fail, progress }: SceneProps) {
 export default function Scene(props: SceneProps) {
   return (
     <Canvas
-      className="energy"
+      className="pointer-events-auto absolute! inset-0 size-full text-accent [&_canvas]:touch-pan-y! [&>div]:touch-pan-y!"
       orthographic
       camera={{ position: [0, 0, 1000], far: 2000 }}
       dpr={[1, 1.5]}

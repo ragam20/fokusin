@@ -1,0 +1,158 @@
+.flyby {
+  position: absolute;
+  background: center / contain no-repeat;
+  animation: flyby linear both;
+}
+.flyby-satellite {
+  width: clamp(42px, 4.4vw, 84px);
+  aspect-ratio: 140 / 78;
+  background-image: url('../../../assets/images/satellite.svg');
+}
+.flyby-satellite::after {
+  content: '';
+  position: absolute;
+  inset: 10% 12% 30% 42%;
+  background: radial-gradient(ellipse, white, #95e7ff88 25%, transparent 70%);
+  animation: reflection 6s ease-in-out infinite;
+}
+@keyframes reflection {
+  0%, 32%, 100% { opacity: 0; }
+  17% { opacity: 1; }
+}
+.starfighter {
+  --dip: min(8svh, 7vw);
+  top: clamp(110px, var(--altitude), 190px);
+  animation: crossing cubic-bezier(.35,.26,.79,.54) both, descent linear both;
+}
+@keyframes crossing {
+  from { translate: -100% 0; }
+  to { translate: 105vw 0; }
+}
+@keyframes descent {
+  0% { transform: translateY(0); animation-timing-function: ease-out; }
+  52% { transform: translateY(var(--dip)); animation-timing-function: ease-in; }
+  100% { transform: translateY(0); }
+}
+.fighter-bank, .fighter-hull {
+  animation-duration: inherit;
+}
+.fighter-hull {
+  --fighter: url('../../../assets/images/cruiser.svg');
+  background: var(--fighter) center / contain no-repeat;
+  filter: drop-shadow(0 2px 2px #010923aa);
+}
+.fighter-hull::before, .fighter-hull::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.fighter-hull::before {
+  mask: var(--fighter) center / contain no-repeat;
+  background: linear-gradient(115deg, transparent 40%, #e8ffffbd, transparent 60%) 0 / 300% 100%;
+  animation: canopy-glint linear both;
+  animation-duration: inherit;
+}
+@keyframes canopy-glint {
+  0%, 43% { background-position-x: 100%; }
+  56%, 100% { background-position-x: 0; }
+}
+.fighter-hull::after {
+  background: radial-gradient(circle at 23% 4%, white, #ff9950 1%, transparent 4%),
+    radial-gradient(circle at 4% 94%, white, #ff9950 1%, transparent 4%);
+  animation: nav-lights 2.4s ease-in-out infinite;
+}
+@keyframes nav-lights {
+  0%, 55%, 100% { opacity: .12; }
+  75% { opacity: 1; }
+}
+/* Anchor each plume at its nozzle in the 320 × 160 hull drawing. */
+.far-engine { right: 82.5%; top: 33.75%; }
+.near-engine { right: 90.3125%; top: 65%; }
+.plasma {
+  position: absolute;
+  width: 85%;
+  height: 13%;
+  translate: 0 -50%;
+  transform-origin: right center;
+  filter: drop-shadow(0 0 3px #0ccfff);
+  animation: thrust ease-in-out both;
+  animation-duration: inherit;
+}
+.plasma::before, .plasma::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, #237dff88 42%, #04e4ff 80%, white);
+  clip-path: polygon(0 48%, 98% 0, 100% 12%, 100% 88%, 98% 100%, 0 52%);
+}
+.plasma::after {
+  inset: 22% 0 22% 42%;
+  background: linear-gradient(90deg, transparent, #c4ffff 68%, white);
+}
+@keyframes thrust {
+  0% { transform: scale(.25, .6); opacity: .45; }
+  36%, 62% { transform: scale(.85, .8); opacity: .8; }
+  78%, 100% { transform: scale(1.8, 1.15); opacity: 1; }
+}
+.flyby-station {
+  width: clamp(78px, 8.5vw, 165px);
+  aspect-ratio: 180 / 110;
+  background-image: url('../../../assets/images/station.svg');
+}
+@keyframes flyby {
+  from { transform: translateX(-100%); opacity: 0; }
+  12%, 88% { opacity: .85; }
+  to { transform: translate(100vw, 10svh); opacity: 0; }
+}
+.shower-trail {
+  width: clamp(76px, 11vw, 180px);
+  animation: meteor-rain 1.4s ease-out both;
+}
+@keyframes meteor-rain {
+  from { transform: rotate(-32deg); opacity: 0; }
+  25% { opacity: .9; }
+  to { transform: rotate(-32deg) translateX(-38vmin); opacity: 0; }
+}
+
+.space-weather { --light: #76d5ff; }
+.space-weather[data-planet='mars'] { --light: #ff9955; }
+.sun-flare {
+  width: 68%;
+  height: 48%;
+  background: radial-gradient(ellipse 50% 1%, white, var(--light) 18%, transparent),
+    radial-gradient(ellipse, white, var(--light) 8%, transparent 58%);
+  mix-blend-mode: screen;
+  animation: solar-surge ease-in-out both;
+}
+@keyframes solar-surge {
+  0%, 100% { transform: scale(.4); opacity: 0; }
+  40% { transform: scale(1.1); opacity: .7; }
+  63% { transform: scale(.9); opacity: .38; }
+}
+.sun-eclipse {
+  width: clamp(58px, 9vmin, 132px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 65% 40%, #020511 50%, #101e35 93%);
+  border: 1px solid var(--light);
+  box-shadow: 0 0 5px white, 0 0 14px var(--light), 0 0 42px var(--light);
+  animation: eclipse ease-in-out both;
+}
+@keyframes eclipse {
+  0%, 100% { opacity: 0; }
+  0% { transform: translate(-170%, -65%); }
+  32%, 68% { opacity: .82; }
+  50% { opacity: 1; transform: translate(0, -10%); }
+  100% { transform: translate(170%, 45%); }
+}
+@media (max-width: 900px) {
+  .starfighter {
+    --dip: min(5vw, 22px);
+    top: calc(158px - var(--dip));
+  }
+}
+@media (max-width: 600px) {
+  .flyby-satellite { width: 34px; }
+  .flyby-station { width: 60px; }
+  .shower-trail { width: 56px; }
+}

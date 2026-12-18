@@ -1,11 +1,6 @@
 .planet-scene {
-  position: absolute;
-  inset: 0;
-  isolation: isolate;
   background-position: var(--planet-anchor) top;
   background-size: var(--planet-width) var(--planet-height);
-  background-repeat: no-repeat;
-  transition: filter 1.8s;
 }
 .planet-scene::before {
   content: '';
@@ -40,7 +35,7 @@
 @keyframes dust-flow { to { transform: translate(7%, -18%); } }
 
 [data-planet='mars'] .atmosphere { filter: hue-rotate(180deg) saturate(1.35); }
-[data-planet='mars'] .sunlight { left: 10.2%; top: 79.5%; }
+[data-planet='mars'] :is(.sunlight, .sun-event) { left: 10.2%; top: 79.5%; }
 [data-planet='mars'] .horizon-light { top: 71%; rotate: 0deg; }
 [data-planet='mars'] .horizon-light::before { animation-duration: 6s; }
 [data-planet='jupiter'] .atmosphere { filter: hue-rotate(197deg); }
@@ -101,26 +96,5 @@
   35% { opacity: 1; }
   to { transform: translateX(67vmax) scaleX(2); opacity: 0; }
 }
-.shell:has(.warp) .orbits { animation: departure .5s ease-out; }
+[data-mode]:has(.warp) .orbits { animation: departure .5s ease-out; }
 @keyframes departure { 50% { filter: drop-shadow(0 0 16px var(--accent)); } }
-.arrival-status {
-  position: fixed;
-  z-index: 32;
-  bottom: 22px;
-  left: 50%;
-  translate: -50% 0;
-  pointer-events: none;
-}
-.arrival-status > div {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 20px;
-  background: #081325ef;
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  width: max-content;
-  max-width: 90vw;
-  box-shadow: 0 6px 36px #04091866;
-}
-.arrival-status small { margin: 3px 0 0; font: 12px var(--font-sans); }

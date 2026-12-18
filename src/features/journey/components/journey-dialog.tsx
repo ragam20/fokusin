@@ -61,9 +61,9 @@ export function JourneyDialog() {
                 <button
                   key={id}
                   className="
-                    group relative isolate min-h-[clamp(116px,17svh,162px)] items-end justify-between
+                    group relative isolate last:odd:col-span-full min-h-[clamp(116px,17svh,162px)] items-end justify-between
                     gap-[5px] overflow-hidden rounded-[15px] border border-[#b1d3ff38] bg-base p-[15px]
-                    first:col-span-full hover:border-accent disabled:cursor-inherit disabled:border-accent
+                    hover:border-accent disabled:cursor-inherit disabled:border-accent
                     before:absolute before:inset-0 before:-z-10
                     before:bg-[linear-gradient(transparent_24%,#0309144d_52%,#030914f2)]
                     small-screen:min-h-[122px] small-screen:flex-col-reverse small-screen:items-start
@@ -79,7 +79,7 @@ export function JourneyDialog() {
                 >
                   <img className="
                     absolute inset-0 -z-20 size-full object-cover object-[center_64%] transition-transform
-                    duration-400 group-enabled:group-hover:scale-106 group-first:object-[center_84%]
+                    duration-400 group-enabled:group-hover:scale-106
                     group-data-[destination=moon]:object-[left_52%] group-data-[destination=mars]:h-[86%]
                     group-data-[destination=mars]:object-left-bottom
                     group-data-[destination=mars]:[mask-image:linear-gradient(black_78%,transparent)]
@@ -89,7 +89,7 @@ export function JourneyDialog() {
                     <strong className="
                       block font-heading text-[20px] leading-[normal] font-[650] text-white
                       [text-shadow:0_1px_6px_#000] small-screen:text-[17px]
-                    ">{item.name}</strong>
+                    ">{'galleryName' in item ? item.galleryName : item.name}</strong>
                     {item.title}
                   </span>
                   <span className="

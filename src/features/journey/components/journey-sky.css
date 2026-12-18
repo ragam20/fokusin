@@ -98,3 +98,42 @@
 }
 [data-mode]:has(.warp) .orbits { animation: departure .5s ease-out; }
 @keyframes departure { 50% { filter: drop-shadow(0 0 16px var(--accent)); } }
+
+.planet-scene[data-planet='nebula'] {
+  background-size: cover;
+  background-position: 12% 70%;
+}
+[data-mode='shortBreak'] [data-planet='nebula']:not(:has(canvas:not([hidden]))) {
+  filter: hue-rotate(-58deg) saturate(.86);
+}
+[data-mode='longBreak'] [data-planet='nebula']:not(:has(canvas:not([hidden]))) {
+  filter: hue-rotate(18deg) brightness(.78);
+}
+
+.planet-scene[data-planet='crescent'] {
+  background-size: cover;
+  background-position: 14.5% 69.6%;
+}
+@media (max-width: 900px) {
+  .planet-scene[data-planet='crescent'] { background-position: 20.2% 63.8%; }
+}
+[data-mode='shortBreak'] [data-planet='crescent']:not(:has(canvas:not([hidden]))) {
+  filter: saturate(1.16) hue-rotate(-12deg);
+}
+[data-mode='longBreak'] [data-planet='crescent']:not(:has(canvas:not([hidden]))) {
+  filter: hue-rotate(-48deg) brightness(.8);
+}
+
+.planet-scene[data-planet='butterfly'] {
+  background-size: cover;
+  background-position: 14.5% 64.5%;
+}
+@media (max-width: 900px) {
+  .planet-scene[data-planet='butterfly'] { background-position: 18.1% 61.8%; }
+}
+[data-mode='shortBreak'] [data-planet='butterfly']:not(:has(canvas:not([hidden]))) {
+  filter: hue-rotate(-38deg) saturate(.9);
+}
+[data-mode='longBreak'] [data-planet='butterfly']:not(:has(canvas:not([hidden]))) {
+  filter: hue-rotate(-64deg) brightness(.8);
+}

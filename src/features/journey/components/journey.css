@@ -28,3 +28,23 @@
   border-radius: 50%;
   rotate: -27deg;
 }
+.world.nebula {
+  background: radial-gradient(circle at 31% 66%, white, #80f4ff 8%, transparent 33%),
+    linear-gradient(140deg, #1d114d 14%, #d35abb 41%, #8147d7 54%, #1386c6 70%, #120c38);
+  box-shadow: 0 0 8px #ac58ff85, inset -2px -2px 4px #150d3880;
+}
+.world.crescent {
+  background: radial-gradient(circle at 44% 48%, white 3%, transparent 11%),
+    radial-gradient(ellipse 46% 58%, #351028 35%, #f45771 76%, #65caff 90%, transparent);
+  box-shadow: inset 3px 1px 4px #ff9da8, inset -2px -1px 3px #4fcaff, 0 0 6px #e542695e;
+  rotate: 38deg;
+  scale: .78 1;
+}
+.world.butterfly {
+  background:
+    radial-gradient(ellipse 27% 48% at 48% 27%, #ffefcd, #ff7770 43%, #ab46b8 75%, transparent),
+    radial-gradient(ellipse 27% 48% at 52% 73%, #fff0d1, #ff746d 43%, #953ac1 75%, transparent);
+  clip-path: polygon(0 0, 100% 0, 63% 47%, 100% 100%, 0 100%, 37% 53%);
+  box-shadow: none;
+  rotate: -28deg;
+}

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { restoreBackground, useStore } from '@/app/store'
 import { LivingAtmosphere } from '@/features/visualization/components/living-atmosphere'
@@ -8,10 +8,19 @@ import { destinations } from '../destinations'
 import { nextPlanet, type PlanetId } from '../store/model'
 import './journey-sky.css'
 
+const Nebula = lazy(() => import('@/features/visualization/components/nebula')
+  .catch(() => ({ default: () => <></> })))
+
+function background(id: PlanetId) {
+  const destination = destinations[id]
+  return 'mobile' in destination && window.innerWidth <= 900 ? destination.mobile : destination.image
+}
+
 export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean }) {
   const { mode, status } = useStore((s) => s.timer)
   const journey = useStore((s) => s.journey)
   const spaceEvents = useStore((s) => s.settings.spaceEvents)
+  const three = useStore((s) => s.settings.three)
   const planet = journey.currentPlanet
   const upcoming = journey.autoJourney ? nextPlanet(journey) : null
   const loaded = useRef<PlanetId | null>(null)
@@ -23,7 +32,7 @@ export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean
     if (upcoming) {
       const image = new Image()
       image.fetchPriority = 'low'
-      image.src = destinations[upcoming].image
+      image.src = background(upcoming)
     }
   }, [upcoming])
 
@@ -31,7 +40,7 @@ export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean
     if (loaded.current === planet) return
     let cancelled = false
     const image = new Image()
-    image.src = destinations[planet].image
+    image.src = background(planet)
     image.decode().then(() => {
       if (cancelled) return
       loaded.current = planet
@@ -77,12 +86,16 @@ export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean
             key={shown}
             className="planet-scene absolute inset-0 isolate bg-no-repeat transition-[filter] duration-[1.8s] ease-[ease]"
             data-planet={shown}
-            style={{ backgroundImage: `url("${destinations[shown].image}")` }}
+            style={{ backgroundImage: `url("${background(shown)}")` }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: { delay: flying ? 0.45 : 0, duration: flying ? 0.85 : 0.2 } }}
             exit={{ opacity: 0, transition: { delay: reduced ? 0 : 0.8, duration: 0.25 } }}
           >
-            <LivingAtmosphere {...{ mode, status, pulse, reduced }} />
+            {shown === 'nebula' || shown === 'crescent' || shown === 'butterfly' ? (
+              three && !reduced && <Suspense fallback={null}>
+                <Nebula variant={shown} mode={mode} status={status} pulse={pulse} />
+              </Suspense>
+            ) : <LivingAtmosphere {...{ mode, status, pulse, reduced }} />}
           </motion.div>
         </AnimatePresence>
         {!reduced && <ShootingStars mode={mode} status={status} pulse={pulse} />}

@@ -1,6 +1,6 @@
 import { natural } from '@/lib/values'
 
-export const planets = ['earth', 'moon', 'mars', 'jupiter', 'saturn'] as const
+export const planets = ['earth', 'moon', 'mars', 'jupiter', 'saturn', 'nebula', 'crescent', 'butterfly'] as const
 export type PlanetId = (typeof planets)[number]
 
 export interface TravelPlan {
@@ -14,21 +14,26 @@ export interface JourneyState extends TravelPlan {
   journeyStartedAtSession: number
 }
 
+function restorePlanet(id: PlanetId | 'black-hole') {
+  return id === 'black-hole' ? 'nebula' : id
+}
+
 function validRoute(route: PlanetId[] | undefined): route is PlanetId[] {
   return Array.isArray(route) && route.length >= 2 && route.length <= planets.length &&
     new Set(route).size === route.length && route.every((id) => planets.includes(id))
 }
 
 export function restoreJourney(data: Partial<JourneyState> | undefined, total: number): JourneyState {
-  const route = validRoute(data?.route) ? data.route : null
-  const current = data?.currentPlanet
+  const stops = Array.isArray(data?.route) ? data.route.map(restorePlanet) : undefined
+  const route = validRoute(stops) ? stops : null
+  const current = restorePlanet(data?.currentPlanet ?? 'earth')
   const interval = data?.sessionsPerTravel
   const start = data?.journeyStartedAtSession
   const sessionsPerTravel = interval && Number.isInteger(interval) && interval >= 1 && interval <= 12
     ? interval : 2
   const autoJourney = data?.autoJourney === true && !!route
   return {
-    currentPlanet: current && planets.includes(current) ? current : 'earth',
+    currentPlanet: planets.includes(current) ? current : 'earth',
     autoJourney,
     route: route ?? [...planets],
     sessionsPerTravel,

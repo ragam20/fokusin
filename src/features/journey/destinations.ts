@@ -1,3 +1,12 @@
+import butterfly from '@/assets/images/journey/butterfly.webp'
+import butterflyMobile from '@/assets/images/journey/butterfly-mobile.webp'
+import butterflyThumb from '@/assets/images/journey/butterfly-thumb.webp'
+import crescent from '@/assets/images/journey/crescent.webp'
+import crescentMobile from '@/assets/images/journey/crescent-mobile.webp'
+import crescentThumb from '@/assets/images/journey/crescent-thumb.webp'
+import nebula from '@/assets/images/journey/nebula.webp'
+import nebulaMobile from '@/assets/images/journey/nebula-mobile.webp'
+import nebulaThumb from '@/assets/images/journey/nebula-thumb.webp'
 import earth from '@/assets/images/sunrise.webp'
 import moon from '@/assets/images/journey/moon.webp'
 import mars from '@/assets/images/journey/mars.webp'
@@ -15,4 +24,12 @@ export const destinations = {
   mars: { name: 'Mars', title: 'Crimson Horizon', image: mars, thumb: marsThumb },
   jupiter: { name: 'Jupiter', title: 'Giant Storm', image: jupiter, thumb: jupiterThumb },
   saturn: { name: 'Saturn', title: 'Rings of Eternity', image: saturn, thumb: saturnThumb },
+  nebula: { name: 'Nebula', title: 'Cosmic Bloom', image: nebula, mobile: nebulaMobile, thumb: nebulaThumb },
+  crescent: {
+    name: 'Crescent', galleryName: 'Crescent Nebula', title: 'NGC 6888', image: crescent, mobile: crescentMobile, thumb: crescentThumb,
+  },
+  butterfly: {
+    name: 'Butterfly', galleryName: 'Butterfly Nebula', title: 'NGC 6302',
+    image: butterfly, mobile: butterflyMobile, thumb: butterflyThumb,
+  },
 }

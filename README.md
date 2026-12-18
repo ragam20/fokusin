@@ -31,7 +31,7 @@ YouTube videos stay visible when you switch between **Tasks** and **Music**. Swi
 
 ## Space Journey
 
-Choose Earth, the Moon, Mars, Jupiter, or Saturn from the planet menu in the header. To try **Auto Journey**, set your route to Earth → Mars → Saturn with two sessions per stop. Finish four focus sessions to reach Saturn.
+Choose Earth, the Moon, Mars, Jupiter, Saturn, Nebula (Cosmic Bloom), Crescent Nebula (NGC 6888), or Butterfly Nebula (NGC 6302) from the planet menu in the header. To try **Auto Journey**, set your route to Earth → Mars → Saturn with two sessions per stop. Finish four focus sessions to reach Saturn.
 
 The reactor rings follow the countdown and change color during breaks. Watch for satellites, starfighters, and meteor showers, or turn on **Reduce motion** for a quieter view. A lightweight timer display takes over when WebGL is unavailable.
 

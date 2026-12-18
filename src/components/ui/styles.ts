@@ -1,6 +1,6 @@
-export const panel = `relative min-w-0 rounded-[24px] border border-[#a1caff32]
-  bg-[linear-gradient(125deg,#142440b8,#0a1326ca_48%,#0a1424bb)] px-6
-  shadow-[inset_0_1px_#e1f3ff0a,0_24px_68px_#01091950] backdrop-blur-[22px] compact:px-4 stacked:px-5
+export const panel = `relative min-w-0 rounded-[24px] border border-line [--color-line:#a1caff1a]
+  bg-[linear-gradient(125deg,#1424401a,#0a132626_48%,#0a142420)] px-6
+  backdrop-blur-[6px] [text-shadow:0_1px_3px_#020617e6,0_0_6px_#02061799] compact:px-4 stacked:px-5
   phone:rounded-[19px] phone:px-4`
 
 export const iconButton = `flex-none rounded-[9px] text-quiet [&_svg]:w-[17px] w-9 h-10 stacked:w-10 stacked:h-11 tiny:w-[34px]`

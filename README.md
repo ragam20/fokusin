@@ -7,55 +7,44 @@
 ![Vite](https://img.shields.io/badge/Vite-7-0C1220?logo=vite)
 ![Three.js](https://img.shields.io/badge/Three.js-0C1220?logo=threedotjs)
 
-Pick a task, start a focus session, and watch the sun rise over Earth. With Auto Journey on, each completed session takes you closer to the next stop on your route.
+Pick a task, put on a soundscape, and start the timer. With Auto Journey enabled, each completed focus session moves your ship closer to the next planet on your route. Fokusin runs in your browser with no account or backend required.
 
-![Fokusin dashboard with a 25-minute focus timer above Earth, a daily goal, and an active task](docs/img/screenshot-2026-12-18_13-08-53-google-chrome.png)
+![Fokusin above Earth with Learn Go selected and four of eight daily focus sessions complete](docs/img/new_ui.png)
 
-## About
+## Focus and tasks
 
-Fokusin started with a simple question. What would a Pomodoro timer look like from the cockpit of a spacecraft? The countdown sits inside a glowing reactor, your tasks stay within reach, and the view outside changes as you work. Everything runs in your browser.
+- **Timer** — Start with 25 minutes of focus, a 5-minute short break, and a 15-minute long break after four focus sessions. Customize durations, automatic starts, sounds, and desktop notifications in **Settings**.
+- **Tasks** — Select a task to pin it above the list. If you switch tasks mid-session, the task selected when the timer finishes gets the credit.
+- **Daily Mission** — Aim for eight sessions a day or set your own target from 1 to 50. Progress resets at local midnight and your target carries over.
 
-## Features
+## Music
 
-- **Pomodoro timer** — Start with 25 minutes of focus, a 5-minute short break, and a 15-minute long break after four focus sessions. Customize the timing and choose which phases start automatically.
-- **Tasks** — Add a task, select it to pin it at the top, and track completed sessions. The task active when a focus session ends gets the credit.
-- **Daily Mission** — Set a goal of 1–50 sessions and see how much time you spent focusing. The default is eight sessions. Progress resets at local midnight and your target carries over.
-- **Space Journey** — Visit Earth, the Moon, Mars, Jupiter, or Saturn at any time. Build a repeating route and choose how many focus sessions to spend at each stop.
-- **3D reactor** — The rings respond to timer progress and change color during breaks. A lightweight fallback keeps the timer visible without WebGL.
-- **Space events** — Watch for passing starfighters, satellites, meteor showers, space stations, solar flares, and eclipses. Events appear less often during focus sessions.
-- **Spaceship cursor** — A small ship leaves a cyan trail as you move the mouse. Turn on **Reduce motion** in Settings for a quieter view.
+Open the **Music** tab beside **Tasks** to choose a soundtrack without leaving the timer.
 
-**Try a short journey.** Click the planet in the header, open **Auto Journey**, and set your route to Earth → Mars → Saturn. With two sessions per stop, your fourth completed focus session brings you to Saturn.
+![Music tab showing the Deep Space visualizer, playback controls, and queue against Saturn’s rings](docs/img/music_tab.png)
 
-## Screenshots
+- **Ambient** — Listen offline with Deep Space, Engine Hum, or Brown Noise.
+- **Your queue** — Import local audio files or paste multiple HTTPS links at once. Mix direct audio, live radio, and individual YouTube videos. Drag tracks to reorder them or tap the heart to save favorites.
+- **Timer sync** — Enable **Sync with focus timer** to play during focus sessions and pause during breaks. Leave it off to control playback yourself.
 
-<table>
-  <tr>
-    <th>Short break</th>
-    <th>Long break</th>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/img/screenshot-2026-12-18_13-09-15-google-chrome.png" alt="Five-minute short break with a violet reactor"></td>
-    <td width="50%"><img src="docs/img/screenshot-2026-12-18_13-09-27-google-chrome.png" alt="Fifteen-minute long break above Earth's horizon"></td>
-  </tr>
-  <tr>
-    <th>Space Journey</th>
-    <th>Settings</th>
-  </tr>
-  <tr>
-    <td><img src="docs/img/screenshot-2026-12-18_13-09-47-google-chrome.png" alt="Destination gallery for Earth, the Moon, Mars, Jupiter, and Saturn"></td>
-    <td><img src="docs/img/screenshot-2026-12-18_13-10-25-google-chrome.png" alt="Timer durations, automatic starts, sound, and animation settings"></td>
-  </tr>
-</table>
+YouTube videos stay visible when you switch between **Tasks** and **Music**. Switching to another browser tab pauses YouTube playback.
 
-## Tech stack
+## Space Journey
 
-| Area | Tools |
+Choose Earth, the Moon, Mars, Jupiter, or Saturn from the planet menu in the header. To try **Auto Journey**, set your route to Earth → Mars → Saturn with two sessions per stop. Finish four focus sessions to reach Saturn.
+
+The reactor rings follow the countdown and change color during breaks. Watch for satellites, starfighters, and meteor showers, or turn on **Reduce motion** for a quieter view. A lightweight timer display takes over when WebGL is unavailable.
+
+<details>
+<summary>More screenshots · Breaks, Space Journey, and Settings</summary>
+
+| Short break | Long break |
 | --- | --- |
-| Interface | React, TypeScript, Tailwind CSS, shadcn/ui, Radix UI, Lucide React |
-| Graphics and motion | Three.js, React Three Fiber, Drei, Motion |
-| State and storage | Zustand Persist, browser local storage |
-| Development | Vite, pnpm |
+| ![Five-minute short break with a violet reactor](docs/img/screenshot-2026-12-18_13-09-15-google-chrome.png) | ![Fifteen-minute long break above Earth’s horizon](docs/img/screenshot-2026-12-18_13-09-27-google-chrome.png) |
+| **Space Journey** | **Settings** |
+| ![Destination gallery for Earth, the Moon, Mars, Jupiter, and Saturn](docs/img/screenshot-2026-12-18_13-09-47-google-chrome.png) | ![Timer durations, automatic starts, sound, and animation settings](docs/img/screenshot-2026-12-18_13-10-25-google-chrome.png) |
+
+</details>
 
 ## Getting started
 
@@ -68,9 +57,7 @@ pnpm install
 pnpm dev
 ```
 
-Open the local URL printed by Vite. No account, API key, or database setup is required.
-
-## Available scripts
+Open the local URL printed by Vite.
 
 | Command | Purpose |
 | --- | --- |
@@ -79,12 +66,24 @@ Open the local URL printed by Vite. No account, API key, or database setup is re
 | `pnpm build` | Check types and create the production build in `dist/`. |
 | `pnpm preview` | Serve the production build locally after running `pnpm build`. |
 
-## Local storage and privacy
+## Storage and privacy
 
-Fokusin saves your timer, tasks, daily progress, travel route, and settings in your browser's local storage under `fokusin`. A running timer uses its saved end time to recover after a refresh. If it expired while you were away, Fokusin counts the session once and applies your auto-start settings when you return.
+Fokusin saves the timer, tasks, daily progress, travel route, and settings in local storage under `fokusin`. The music queue, favorites, and playback preferences use `fokusin-radio`. Imported audio files stay in IndexedDB.
 
-Data stays in the browser profile and site where you use Fokusin. It does not sync across devices. Clearing site data removes your saved progress.
+A running timer uses its saved end time to recover after a refresh. If it expired while you were away, Fokusin counts the session once and applies your auto-start settings when you return.
+
+Saved data is specific to the site and browser profile. Clearing site data removes it, including imported tracks. Online streams connect directly to their providers. Adding a YouTube link requests the video title from YouTube, and playback uses the embedded YouTube player.
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Interface | React, TypeScript, Tailwind CSS, shadcn/ui, Radix UI, Lucide React |
+| Graphics and motion | Three.js, React Three Fiber, Drei, Motion |
+| Audio and video | Web Audio API, HTML Audio, YouTube IFrame Player API |
+| State and storage | Zustand Persist, local storage, IndexedDB |
+| Development | Vite, pnpm |
 
 ## Built for fun
 
-I built Fokusin with **GPT-6.3 Astra** to explore how AI could help turn a familiar productivity tool into a small space adventure. The timer is the practical part. The occasional starfighter flying past your desk is just for fun.
+I built Fokusin with **GPT-6.3 Astra** to find out what a Pomodoro timer might look like from the cockpit of a spacecraft. The timer helps me focus. The occasional starfighter flying past my desk is just for fun.

@@ -1,4 +1,4 @@
-import { iconButton, panel } from '@/components/ui/styles'
+import { iconButton } from '@/components/ui/styles'
 import { useRef, useState } from 'react'
 import { DropdownMenu as Menu } from 'radix-ui'
 import { ArrowRight, Check, ChevronDown, CircleCheck, Ellipsis, ListChecks, Pencil, Plus, Timer, Trash2, X } from 'lucide-react'
@@ -8,8 +8,7 @@ import type { Task } from '../store/model'
 import { EmptyOrbit } from './empty-orbit'
 
 const selectedRow = `sticky top-0 z-10 rounded-[14px] border border-accent/46 px-1.5 pt-[13px] stacked:relative
-  bg-[linear-gradient(115deg,color-mix(in_srgb,var(--accent)_12%,#061528),#0b192e_90%)]
-  shadow-[inset_0_1px_0_#ffffff0d,0_6px_12px_#030b1b55]`
+  bg-[linear-gradient(115deg,color-mix(in_srgb,var(--accent)_2.4%,#061528_17.6%),#0b192e33_90%)] backdrop-blur-sm`
 
 const addButtonStyle = `flex-none rounded-[9px] text-accent bg-[color-mix(in_srgb,var(--accent)_10%,#07182c)] border
   border-accent/32 size-9 hover:text-[#041322] hover:bg-accent stacked:w-10 tiny:w-[34px]`
@@ -162,7 +161,7 @@ export function TaskPanel() {
   }
 
   return (
-    <aside data-empty={empty} aria-label="Tasks" className={`${panel} flex min-h-[214px] max-h-[max(380px,70svh-140px)] flex-col py-4 data-[empty=true]:min-h-[clamp(350px,48svh,500px)] stacked:min-h-0! stacked:max-h-none [&>form]:mt-3`}>
+    <aside data-empty={empty} aria-label="Tasks" className={`relative flex min-w-0 flex-1 flex-col py-4 [&>form]:mt-3`}>
       <div className="flex min-h-10 shrink-0 items-center justify-between border-b border-line pb-3">
         <h2 className="gap-[9px] text-[21px]">
           <ListChecks className="text-accent" size={22} /> Tasks {!empty && <span className="
@@ -188,9 +187,7 @@ export function TaskPanel() {
         <>
           {editing === 'new' && form()}
           <motion.ul layoutScroll className="
-            -mx-1.5 mt-3 overflow-y-auto px-1.5 pb-1 [scrollbar-width:thin]
-            [scrollbar-color:#32506b_transparent] has-[[data-active=true]]:scroll-pt-[136px]
-            stacked:overflow-visible stacked:scroll-pt-0!
+            -mx-1.5 mt-3 px-1.5 pb-1
             [&_li[data-active=false]+li[data-active=false]]:border-t
             [&_li[data-active=false]+li[data-active=false]]:border-line
           ">

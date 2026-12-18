@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 110">
+  <defs>
+    <linearGradient id="steel" x2="0.5" y2="1">
+      <stop stop-color="#e4f4ff"/><stop offset=".38" stop-color="#687fa2"/>
+      <stop offset=".62" stop-color="#263b5b"/><stop offset="1" stop-color="#071529"/>
+    </linearGradient>
+    <pattern id="panels" width="6" height="11" patternUnits="userSpaceOnUse">
+      <rect width="6" height="11" fill="#17345b" stroke="#78a5c3" stroke-width=".5"/>
+    </pattern>
+  </defs>
+  <g transform="rotate(15 90 55)">
+    <g stroke="url(#steel)" fill="none">
+      <path stroke-width="5" d="m25 56 130 1M61 17l57 78m-57 0 57-78M42 25l96 62M42 87l96-62"/>
+      <ellipse cx="90" cy="55" rx="57" ry="38" stroke-width="9"/>
+      <ellipse cx="90" cy="55" rx="42" ry="29" stroke-width="4"/>
+    </g>
+    <ellipse cx="90" cy="54" rx="59" ry="39" stroke="#9cdfff" fill="none" stroke-dasharray="4 6" stroke-width="2"/>
+    <path fill="url(#panels)" stroke="#7892b8" d="M7 34h10v44H7zm13 0h10v44H20zm130 0h10v44h-10zm13 0h10v44h-10z"/>
+    <path fill="url(#steel)" d="M58 48h18V36h28v12h18v14h-18v13H76V62H58z"/>
+    <circle cx="90" cy="55" r="12" fill="#102341" stroke="#8abbd5" stroke-width="2"/>
+    <circle cx="90" cy="55" r="5" fill="#62d5f8"/>
+    <path stroke="#ffb581" stroke-width="3" d="M49 39h5m73 32h5M86 12h8"/>
+  </g>
+</svg>

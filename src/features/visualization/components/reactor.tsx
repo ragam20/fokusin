@@ -64,9 +64,12 @@ export function Reactor(props: Props) {
   const { status, progress, pulse, reduced, enabled, mode } = props
   const running = status === 'running'
   return (
-    <div className="reactor" aria-hidden="true">
+    <div className="
+      reactor pointer-events-none absolute inset-y-0 -left-1/4 h-full w-[150%] text-accent
+      group-data-[status=paused]/app:opacity-[.68]
+    " aria-hidden="true">
       {enabled && !reduced && <WebGL {...props} />}
-      <svg viewBox="-375 -250 750 500" className="orbits" fill="none" stroke="currentColor">
+      <svg viewBox="-375 -250 750 500" className="orbits pointer-events-none absolute inset-0 size-full text-accent" fill="none" stroke="currentColor">
         <defs>
           <radialGradient id="lens" cy="42%" r="59%">
             <stop stopColor="#050b19" stopOpacity=".93" />
@@ -109,7 +112,7 @@ export function Reactor(props: Props) {
         <g>
           <circle r="238" strokeWidth=".8" opacity=".28" />
           <circle r="231" strokeDasharray="1 4" opacity=".5" />
-          <g className="rotor">
+          <g className="animate-[orbit_130s_linear_infinite] group-data-[status=paused]/app:[animation-play-state:paused]">
             <circle r="225" stroke="url(#steel)" strokeWidth="3" pathLength="360" strokeDasharray="52 2 4 2 17 13" />
             <circle r="225" className="glow" strokeWidth="3" pathLength="360" strokeDasharray="17 73" transform="rotate(-32)" />
           </g>
@@ -138,7 +141,7 @@ export function Reactor(props: Props) {
               />
             )}
           </AnimatePresence>
-          <g transform={`rotate(${progress * 360})`} className="tip">
+          <g transform={`rotate(${progress * 360})`} className="transition-transform duration-[450ms] ease-linear">
             <circle cy="-192" r="18" fill="url(#flare)" stroke="none" />
             <circle cy="-192" r="4.5" fill="white" />
           </g>

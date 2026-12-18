@@ -15,10 +15,16 @@ export function App() {
       reducedMotion={reduced ? 'always' : 'never'}
       transition={{ duration: reduced ? 0 : 0.24 }}
     >
-      <div className="shell" data-mode={mode} data-status={status} data-reduced={reduced}>
-        <header>
-          <div className="brand">
-            <svg width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+      <div className="group/app relative isolate min-h-svh overflow-clip" data-mode={mode} data-status={status} data-reduced={reduced}>
+        <header className="
+          flex h-[clamp(76px,10svh,104px)] items-center justify-between px-[max(4.5vw,(100vw-1500px)/2)]
+          stacked:h-[74px]
+        ">
+          <div className="
+            flex items-center gap-2.5 font-heading text-[28px] font-[650] tracking-[-1.2px] text-white
+            phone:gap-1.5 phone:text-[23px]
+          ">
+            <svg className="text-accent drop-shadow-[0_0_10px_color-mix(in_srgb,var(--accent)_35%,transparent)] phone:w-9" width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
               <circle cx="24" cy="24" r="15" stroke="currentColor" strokeWidth="3.5" />
               <g transform="rotate(-34 24 24)">
                 <ellipse cx="24" cy="24" rx="26" ry="7" stroke="currentColor" strokeWidth="2" />
@@ -29,11 +35,11 @@ export function App() {
             Fokusin
           </div>
           <JourneyDialog />
-          <div className="header-actions">
+          <div className="flex items-center">
             <SettingsDialog />
           </div>
         </header>
-        {failed && <p role="alert">Storage unavailable. Changes will only last in this tab.</p>}
+        {failed && <p className="text-center text-[#ffd28b]" role="alert">Storage unavailable. Changes will only last in this tab.</p>}
         <Dashboard reduced={reduced} />
       </div>
       {!reduced && <SpaceshipCursor />}

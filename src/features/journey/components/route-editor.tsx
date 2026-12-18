@@ -1,3 +1,4 @@
+import { primaryButton, secondaryButton } from '@/components/ui/styles'
 import { useState } from 'react'
 import { Reorder, useDragControls } from 'motion/react'
 import { ArrowDown, ArrowUp, GripVertical, Minus, Plus, Repeat2, X } from 'lucide-react'
@@ -6,6 +7,9 @@ import { Switch } from '@/components/ui/switch'
 import { FlightPath } from './flight-path'
 import { destinations } from '../destinations'
 import { applyTravelPlan, nextPlanet, planets, type JourneyState, type PlanetId } from '../store/model'
+
+const control = `inline-grid size-9 place-items-center rounded-lg text-quiet disabled:cursor-not-allowed
+  disabled:bg-transparent disabled:opacity-[.32] small-screen:h-[42px]`
 
 interface StopProps {
   id: PlanetId
@@ -25,19 +29,22 @@ function Stop({ id, index, route, onChange }: StopProps) {
   }
 
   return (
-    <Reorder.Item value={id} dragListener={false} dragControls={controls} className="journey-stop">
-      <span className="handle" onPointerDown={(e) => controls.start(e)} aria-hidden="true">
+    <Reorder.Item value={id} dragListener={false} dragControls={controls} className="
+      relative mb-[7px] flex items-center gap-1 rounded-[13px] border border-line bg-[#0e1e33] py-[5px] pr-2
+      small-screen:gap-0 small-screen:pr-[3px]
+    ">
+      <span className={`${control} cursor-grab touch-none active:cursor-grabbing`} onPointerDown={(e) => controls.start(e)} aria-hidden="true">
         <GripVertical size={18} />
       </span>
       <i className={`world ${id}`} aria-hidden="true" />
-      <strong>{name}</strong>
-      <button disabled={!index} onClick={() => move(index - 1)} aria-label={`Move ${name} up`}>
+      <strong className="mr-auto ml-[7px] text-[14px] font-medium">{name}</strong>
+      <button className={control} disabled={!index} onClick={() => move(index - 1)} aria-label={`Move ${name} up`}>
         <ArrowUp size={16} />
       </button>
-      <button disabled={index === route.length - 1} onClick={() => move(index + 1)} aria-label={`Move ${name} down`}>
+      <button className={control} disabled={index === route.length - 1} onClick={() => move(index + 1)} aria-label={`Move ${name} down`}>
         <ArrowDown size={16} />
       </button>
-      <button disabled={route.length <= 2} onClick={() => onChange(route.filter((p) => p !== id))}
+      <button className={control} disabled={route.length <= 2} onClick={() => onChange(route.filter((p) => p !== id))}
         aria-label={`Remove ${name}`}>
         <X size={16} />
       </button>
@@ -63,40 +70,43 @@ export function RouteEditor({ journey, total, close }: EditorProps) {
   const available = planets.filter((id) => !route.includes(id))
 
   return (
-    <div className="route-editor">
-      <div className="route-control">
-        <label htmlFor="auto-journey">Auto Journey</label>
+    <div>
+      <div className="flex min-h-11 items-center justify-between gap-2.5 small-screen:text-[14px]">
+        <label className="flex min-h-12 items-center text-[14px]" htmlFor="auto-journey">Auto Journey</label>
         <Switch id="auto-journey" checked={enabled} onCheckedChange={setEnabled} />
       </div>
-      <div className="route-control">
+      <div className="flex min-h-11 items-center justify-between gap-2.5 small-screen:text-[14px]">
         <span>Focus sessions per stop</span>
-        <div className="stepper">
-          <button aria-label="Fewer sessions" disabled={interval <= 1}
+        <div className="flex items-center gap-2.5 small-screen:gap-[5px]">
+          <button className={`${control} border border-line`} aria-label="Fewer sessions" disabled={interval <= 1}
             onClick={() => setIntervalSize(interval - 1)}><Minus size={16} /></button>
-          <output>{interval}</output>
-          <button aria-label="More sessions" disabled={interval >= 12}
+          <output className="w-[2ch] text-center font-mono">{interval}</output>
+          <button className={`${control} border border-line`} aria-label="More sessions" disabled={interval >= 12}
             onClick={() => setIntervalSize(interval + 1)}><Plus size={16} /></button>
         </div>
       </div>
-      <div className="route-heading">
-        <h3>Your route</h3>
-        <span><Repeat2 size={16} /> Returns to {destinations[route[0]].name}</span>
+      <div className="mt-3 flex min-h-11 items-center justify-between gap-2.5">
+        <h3 className="text-[17px]">Your route</h3>
+        <span className="flex items-center gap-1.5 text-[13px] text-quiet"><Repeat2 size={16} /> Returns to {destinations[route[0]].name}</span>
       </div>
-      <Reorder.Group axis="y" values={route} onReorder={setRoute} className="stops" aria-label="Travel order">
+      <Reorder.Group axis="y" values={route} onReorder={setRoute} className="mt-1" aria-label="Travel order">
         {route.map((id, index) => <Stop key={id} {...{ id, index, route }} onChange={setRoute} />)}
       </Reorder.Group>
       {available.length > 0 && (
-        <div className="add-stops">
+        <div className="my-2.5 flex flex-wrap items-center gap-2.5">
           {available.map((id) => (
-            <button key={id} onClick={() => setRoute([...route, id])}>
+            <button className="gap-[5px] rounded-lg p-2 text-[13px] text-accent" key={id} onClick={() => setRoute([...route, id])}>
               <Plus size={14} /> Add {destinations[id].name}
             </button>
           ))}
         </div>
       )}
       {enabled ? (
-        <div className="route-preview" aria-live="polite">
-          <div>
+        <div className="[&_p]:text-[13px]" aria-live="polite">
+          <div className="
+            mt-4 flex items-center gap-[9px] font-heading text-[14px] font-[550] [&_.flight-path]:min-w-0
+            [&_.flight-path]:flex-1
+          ">
             <i className={`world ${journey.currentPlanet}`} aria-hidden="true" />
             {destinations[journey.currentPlanet].name}
             <FlightPath journey={preview} total={total} />
@@ -110,9 +120,9 @@ export function RouteEditor({ journey, total, close }: EditorProps) {
           </p>
         </div>
       ) : <p>Turn on Auto Journey to travel after completed focus sessions.</p>}
-      <div className="route-actions">
-        <button className="settings" onClick={close}>Cancel</button>
-        <button className="primary" onClick={() => {
+      <div className="mt-4 flex items-center justify-end gap-2.5">
+        <button className={secondaryButton} onClick={close}>Cancel</button>
+        <button className={primaryButton} onClick={() => {
           void saveTravelPlan(plan)
           close()
         }}>Save changes</button>

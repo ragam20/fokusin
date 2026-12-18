@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 160">
+  <defs>
+    <linearGradient id="titanium" x2=".16" y2="1">
+      <stop stop-color="#ffffff"/>
+      <stop offset=".33" stop-color="#c2d7ee"/>
+      <stop offset=".68" stop-color="#819bb6"/>
+      <stop offset="1" stop-color="#2a425e"/>
+    </linearGradient>
+    <linearGradient id="hull" x2="0" y2="1">
+      <stop stop-color="#8099b8"/>
+      <stop offset=".18" stop-color="#effaff"/>
+      <stop offset=".46" stop-color="#acbfd3"/>
+      <stop offset=".5" stop-color="#54708f"/>
+      <stop offset="1" stop-color="#0a152d"/>
+    </linearGradient>
+    <linearGradient id="wing" x2=".35" y2=".8">
+      <stop stop-color="#f5fdff"/>
+      <stop offset=".5" stop-color="#adc6de"/>
+      <stop offset="1" stop-color="#607e9c"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".24" y2="1">
+      <stop stop-color="#deffff"/>
+      <stop offset=".25" stop-color="#63f6ff"/>
+      <stop offset=".58" stop-color="#0a94c1"/>
+      <stop offset="1" stop-color="#08204b"/>
+    </linearGradient>
+    <radialGradient id="core">
+      <stop offset=".44" stop-color="white"/>
+      <stop offset=".7" stop-color="#83ffff"/>
+      <stop offset="1" stop-color="#00ace8"/>
+    </radialGradient>
+    <g id="engine">
+      <path fill="url(#hull)" d="M0-16h38l25 4 28 15-40 12-51 2Z"/>
+      <path fill="#14233b" d="M0-14h27l-4 8H0zm0 18h22l7 10-29 1z"/>
+      <path stroke="#718399" stroke-width="3" d="m13-14 6 28m4-28 7 28"/>
+      <path fill="#071428" d="M36-8h38L60-2H31z"/>
+      <path fill="#35eafd" d="M40-7h24L53-4H37z"/>
+      <ellipse rx="10" ry="17" fill="#081225" stroke="#aac4dc" stroke-width="2"/>
+      <ellipse rx="7" ry="13" fill="url(#core)"/>
+    </g>
+  </defs>
+
+  <!-- Far wing and raised stabilizer -->
+  <path fill="#435e80" d="M67 5h32l119 61-92 2-34-36 13-1Z"/>
+  <path fill="url(#titanium)" d="M67 5h32l112 57-60-5-38-29 14 2Z"/>
+  <path fill="#122a48" d="M84 9h13l64 34-32-10z"/>
+  <path fill="#5ceaff" d="m98 14 50 24-17-5z"/>
+  <path stroke="#e9faff" stroke-width="2" d="m99 5 98 50"/>
+  <path fill="#1a304c" d="m85 49-3-31 11 1 52 37z"/>
+  <path fill="#b0cde4" d="m83 18 12 1 44 34-26-8Z"/>
+  <use href="#engine" transform="translate(56 54) scale(.9 .81)"/>
+
+  <!-- Armored spine, canopy and split nose -->
+  <path fill="#0d1c37" stroke="#637e99" stroke-width="2"
+    d="m65 59 47-12 67 5 71 14 67 11-15 8-69 9-62 17-77-5-32-17z"/>
+  <path fill="url(#hull)" d="m63 60 53-13 75 7 60 13 66 10-89 11-81 13-64-12z"/>
+  <path fill="#213651" d="m67 63 49-12 54 3-29 14-39 2Z"/>
+  <path fill="#b9d2e9" d="m78 62 40-9 31 2-19 6Z"/>
+  <path fill="#0b213b" d="m146 65 41-14q29-10 67 17l-25 8-66-3Z"/>
+  <path fill="url(#glass)" d="M166 63q35-29 81 4l-29 4-36-3Z"/>
+  <path fill="#efffff" d="M177 58q25-17 57 2-25-8-57-2Z"/>
+  <path stroke="#162942" stroke-width="4" d="m188 52 13 18"/>
+  <path fill="#ecf9ff" d="m149 64 65 9 33-6 70 10-88 4-52-6Z"/>
+  <path fill="#3d5d81" d="m198 81 113-4-46 7-66 7Z"/>
+  <path fill="#52f7ff" d="m229 84 53-4-18 4-35 4Z"/>
+  <path stroke="#516680" stroke-width="2" fill="none" d="m272 71-8 7 8 9m-118-18-16 7-4 11"/>
+  <path fill="#e29d49" d="m293 73 11 2-7 7-9 1Z"/>
+
+  <!-- Near swept wing, control surfaces and port nacelle -->
+  <path fill="#122a45" stroke="#6385ae" stroke-width="2" d="m81 91 132-7-78 39-98 32-31-1 48-26-7-5z"/>
+  <path fill="url(#wing)" d="m93 89 91-9 34 4-88 36-93 31H5l96-41Z"/>
+  <path fill="#243b5a" d="m104 89 84-6-58 27-45 11 21-12Z"/>
+  <path fill="#102240" d="m20 149 68-30 24-2-76 31Z"/>
+  <path fill="#37d3f9" d="m35 145 58-24 12-1-61 25Z"/>
+  <path fill="none" stroke="#4c6686" stroke-width="2" d="m71 125 12 11m42-34 12 14m16-24 19 11"/>
+  <path fill="none" stroke="#edfaff" stroke-width="3" d="m36 151 94-32 84-34"/>
+  <path fill="#071329" d="m42 101-9-53 16 1 68 54Z"/>
+  <path fill="url(#titanium)" d="M36 48h13l55 41-42-6Z"/>
+  <path fill="#153456" d="m43 54 34 27-14-3Z"/>
+  <use href="#engine" transform="translate(31 104)"/>
+  <path fill="url(#titanium)" d="m60 88 43-11 80 3-64 17-38 1Z"/>
+  <path fill="#152b49" d="m93 89 25-9 37 2-40 10Z"/>
+  <path stroke="#59bdda" stroke-width="2" d="m107 84 5 6m4-8 5 6m5-6 4 4"/>
+  <path fill="#efffff" d="m4 150 29-6-8 6-23 4Z"/>
+  <path fill="#ffb766" d="M65 4h18v4H65zM6 149h19l-13 5H3z"/>
+</svg>

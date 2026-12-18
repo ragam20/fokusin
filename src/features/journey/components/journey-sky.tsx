@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { restoreBackground, useStore } from '@/app/store'
 import { LivingAtmosphere } from '@/features/visualization/components/living-atmosphere'
 import { ShootingStars } from '@/features/visualization/components/shooting-stars'
+import { SpaceEvents } from '@/features/visualization/components/space-events'
 import { destinations } from '../destinations'
 import { nextPlanet, type PlanetId } from '../store/model'
 import './journey-sky.css'
@@ -10,6 +11,7 @@ import './journey-sky.css'
 export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean }) {
   const { mode, status } = useStore((s) => s.timer)
   const journey = useStore((s) => s.journey)
+  const spaceEvents = useStore((s) => s.settings.spaceEvents)
   const planet = journey.currentPlanet
   const upcoming = journey.autoJourney ? nextPlanet(journey) : null
   const loaded = useRef<PlanetId | null>(null)
@@ -62,11 +64,18 @@ export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean
   const flying = arrival === shown && !reduced && !error
   return (
     <>
-      <div className="sky" aria-hidden="true">
+      <div className="
+        pointer-events-none fixed inset-0 -z-10 overflow-clip bg-base transition-opacity duration-700
+        [--planet-width:100%] [--planet-height:106%] [--planet-anchor:0%]
+        group-data-[status=paused]/app:opacity-[.68] stacked:absolute
+        stacked:h-[min(970px,calc(88vw+434px))] stacked:[--planet-width:max(100%,960px)]
+        stacked:[--planet-height:100%] stacked:[--planet-anchor:17%]
+        stacked:[mask-image:linear-gradient(black_84%,transparent)]
+      " aria-hidden="true">
         <AnimatePresence initial={false}>
           <motion.div
             key={shown}
-            className="planet-scene"
+            className="planet-scene absolute inset-0 isolate bg-no-repeat transition-[filter] duration-[1.8s] ease-[ease]"
             data-planet={shown}
             style={{ backgroundImage: `url("${destinations[shown].image}")` }}
             initial={{ opacity: 0 }}
@@ -77,6 +86,9 @@ export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean
           </motion.div>
         </AnimatePresence>
         {!reduced && <ShootingStars mode={mode} status={status} pulse={pulse} />}
+        {!reduced && spaceEvents && (
+          <SpaceEvents planet={shown} mode={mode} status={status} traveling={flying || planet !== shown} />
+        )}
         {flying && (
           <div className="warp" key={shown}>
             {Array.from({ length: 64 }, (_, i) => (
@@ -88,14 +100,19 @@ export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean
           </div>
         )}
       </div>
-      <div role="status" className="arrival-status">
+      <div role="status" className="
+        pointer-events-none fixed bottom-[22px] left-1/2 z-[32] -translate-x-1/2 [&>div]:flex [&>div]:w-max
+        [&>div]:max-w-[90vw] [&>div]:items-center [&>div]:gap-3 [&>div]:rounded-[18px] [&>div]:border
+        [&>div]:border-line [&>div]:bg-[#081325ef] [&>div]:px-5 [&>div]:py-3
+        [&>div]:shadow-[0_6px_36px_#04091866]
+      ">
         {error ? <div>{error}</div> : arrival && (
           <motion.div key={arrival} initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }} transition={{ delay: reduced ? 0 : 1.2 }}>
             <i className={`world ${arrival}`} aria-hidden="true" />
             <div>
               Arrived at {destinations[arrival].name}
-              <small>{destinations[arrival].title}</small>
+              <small className="mt-[3px] mb-0 font-sans">{destinations[arrival].title}</small>
             </div>
           </motion.div>
         )}

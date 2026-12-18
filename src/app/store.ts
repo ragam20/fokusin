@@ -3,11 +3,13 @@ import {
 } from '@/features/journey/store/model'
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
+import { restoreMission, updateMission, type DailyMission } from '@/features/daily-mission/store/model'
 import { restoreSettings, settingsSlice, type Settings } from '@/features/settings/store/model'
 import { edit, taskSlice, type Tasks, type TaskAction } from '@/features/tasks/store/model'
 import { transition, timerSlice, type TimerState, type Action } from '@/features/timer/utils/engine'
 
 interface SavedState extends Tasks {
+  dailyMission: DailyMission
   journey: JourneyState
   settings: Settings
   timer: TimerState
@@ -32,7 +34,7 @@ const storage = createJSONStorage<SavedState>(() => ({
     cached = read()
     try {
       const data = JSON.parse(cached ?? 'null')
-      return data?.version === 1 || data?.version === 2 ? cached : null
+      return [1, 2, 3].includes(data?.version) ? cached : null
     } catch {
       return null
     }
@@ -60,20 +62,21 @@ function restoreState(raw: unknown): SavedState {
   const settings = restoreSettings(data?.settings ?? null)
   const { timer } = timerSlice(settings, data?.timer)
   const journey = restoreJourney(data?.journey, timer.completedFocusSessions)
-  return { settings, timer, journey, ...taskSlice(data) }
+  return { settings, timer, journey, dailyMission: restoreMission(data?.dailyMission), ...taskSlice(data) }
 }
 
 export const useStore = create<State>()(
   persist((): State => ({
     ...settingsSlice, ...timerSlice(settingsSlice.settings), ...taskSlice(),
+    dailyMission: restoreMission(),
     journey: restoreJourney(undefined, 0), animateTravel: false,
   }), {
     name: 'fokusin',
-    version: 2,
+    version: 3,
     storage,
     migrate: restoreState,
-    partialize: ({ timer, settings, tasks, activeId, journey }) =>
-      ({ timer, settings, tasks, activeId, journey }),
+    partialize: ({ timer, settings, tasks, activeId, journey, dailyMission }) =>
+      ({ timer, settings, tasks, activeId, journey, dailyMission }),
     merge: (raw) => ({ ...restoreState(raw), animateTravel: false }),
   }),
 )
@@ -85,15 +88,18 @@ function commit(change?: (s: State, now: number) => Partial<State>, onFinish?: (
     const state = useStore.getState()
     const now = Date.now()
     const timer = transition(state.timer, 'finish', state.settings, now)
-    if (timer !== state.timer) {
-      const credit =
-        state.timer.mode === 'focus' ? edit(state, 'credit', state.activeId ?? undefined) : {}
+    const finished = timer !== state.timer ? state.timer : undefined
+    const dailyMission = updateMission(state.dailyMission, now, finished)
+    if (finished) {
+      const credit = finished.mode === 'focus' ? edit(state, 'credit', state.activeId ?? undefined) : {}
       const journey = advanceJourney(state.journey, timer.completedFocusSessions)
       useStore.setState({
-        timer, ...credit, journey,
+        timer, ...credit, journey, dailyMission,
         animateTravel: journey !== state.journey && !!onFinish && !document.hidden,
       })
       onFinish?.()
+    } else if (dailyMission !== state.dailyMission) {
+      useStore.setState({ dailyMission })
     }
     if (change) useStore.setState(change(useStore.getState(), now))
   }
@@ -106,6 +112,10 @@ function commit(change?: (s: State, now: number) => Partial<State>, onFinish?: (
   run()
 }
 export const reconcile = (onFinish?: () => void) => commit(undefined, onFinish)
+export const setDailyTarget = (target: number) =>
+  commit(({ dailyMission }, now) => ({
+    dailyMission: restoreMission({ ...dailyMission, target }, now),
+  }))
 export function control(action: Action) {
   const expected = useStore.getState().timer.sessionId
   return commit(({ timer, settings }, now) => ({

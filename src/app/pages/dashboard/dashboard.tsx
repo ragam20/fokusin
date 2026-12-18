@@ -1,3 +1,4 @@
+import { useEffect } from 'react'
 import { TimerPanel } from '@/features/timer/components/timer-panel'
 import { useTimer } from '@/features/timer/hooks/use-timer'
 import { TaskPanel } from '@/features/tasks/components/task-panel'
@@ -6,6 +7,11 @@ import { DailyMission } from '@/features/daily-mission/components/daily-mission'
 
 export function Dashboard({ reduced }: { reduced: boolean }) {
   const clock = useTimer()
+
+  useEffect(() => {
+    document.title = `Fokusin | [${clock.display.replace(':', '.')}]`
+  }, [clock.display])
+
   return (
     <>
       <JourneySky reduced={reduced} pulse={clock.pulse} />

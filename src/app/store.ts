@@ -6,6 +6,7 @@ import { persist, createJSONStorage } from 'zustand/middleware'
 import { restoreMission, updateMission, type DailyMission } from '@/features/daily-mission/store/model'
 import { restoreSettings, settingsSlice, type Settings } from '@/features/settings/store/model'
 import { edit, taskSlice, type Tasks, type TaskAction } from '@/features/tasks/store/model'
+import { notifyCompletion } from '@/features/timer/utils/desktop-notifications'
 import { transition, timerSlice, type TimerState, type Action } from '@/features/timer/utils/engine'
 
 interface SavedState extends Tasks {
@@ -97,6 +98,7 @@ function commit(change?: (s: State, now: number) => Partial<State>, onFinish?: (
         timer, ...credit, journey, dailyMission,
         animateTravel: journey !== state.journey && !!onFinish && !document.hidden,
       })
+      if (state.settings.desktopNotifications) notifyCompletion(finished, timer)
       onFinish?.()
     } else if (dailyMission !== state.dailyMission) {
       useStore.setState({ dailyMission })

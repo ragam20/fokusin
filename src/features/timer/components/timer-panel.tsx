@@ -29,7 +29,8 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
   return (
     <section className="
       relative flex flex-col items-center [--dial:clamp(338px,min(43vw,56svh),570px)]
-      stacked:[--dial:min(88vw,490px)]
+      stacked:w-full stacked:[--dial:min(88vw,490px)]
+      stacked:group-data-[video=true]/dashboard:[--dial:clamp(220px,min(72vw,39svh),380px)]
     " aria-label="Focus timer">
       <div className="
         flex w-full max-w-[434px] rounded-[30px] border border-line bg-[#07101fcf] p-[5px]
@@ -55,7 +56,7 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
       </div>
       <div className="
         relative my-[clamp(16px,3svh,32px)] grid size-(--dial) place-items-center
-        [container-type:inline-size] stacked:my-6
+        [container-type:inline-size] stacked:my-6 stacked:group-data-[video=true]/dashboard:my-3
       ">
         <Reactor {...{ mode, status, progress, pulse, reduced }} enabled={settings.three} />
         <div className="pointer-events-none relative grid justify-items-center gap-[4cqw]">

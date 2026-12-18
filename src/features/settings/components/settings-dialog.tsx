@@ -10,6 +10,7 @@ import {
   DialogTrigger,
 } from '@/components/ui/dialog'
 import { Switch } from '@/components/ui/switch'
+import { notificationPermission } from '@/features/timer/utils/desktop-notifications'
 import { limits } from '../store/model'
 
 const labels = {
@@ -20,11 +21,53 @@ const labels = {
   autoBreak: 'Automatically start breaks',
   autoFocus: 'Automatically start focus',
   sound: 'Notification sound',
+  desktopNotifications: 'Desktop notifications',
   three: '3D visualization',
   spaceEvents: 'Random space events',
   reduce: 'Reduce motion',
 }
-const switches = ['autoBreak', 'autoFocus', 'sound', 'three', 'spaceEvents', 'reduce'] as const
+const switches = ['autoBreak', 'autoFocus', 'sound', 'desktopNotifications', 'three', 'spaceEvents', 'reduce'] as const
+
+function DesktopNotifications({ enabled }: { enabled: boolean }) {
+  const [permission, setPermission] = useState(notificationPermission)
+  const [checked, setChecked] = useState(enabled && permission === 'granted')
+  const [asking, setAsking] = useState(false)
+  const blocked = permission === 'denied' || permission === 'unsupported'
+
+  async function toggle(value: boolean) {
+    if (!value) return setChecked(false)
+    setAsking(true)
+    try {
+      const result = notificationPermission() === 'default'
+        ? await Notification.requestPermission()
+        : notificationPermission()
+      setPermission(result)
+      setChecked(result === 'granted')
+    } catch {
+      setPermission('unsupported')
+    } finally {
+      setAsking(false)
+    }
+  }
+
+  return (
+    <div className="flex min-h-12 items-center justify-between gap-4 py-2 [&_button]:shrink-0 [&_button:disabled]:opacity-50">
+      <div className="text-[14px]">
+        {labels.desktopNotifications}
+        <p id="notification-help" className="mt-1 text-xs text-slate-400" role="status">
+          {permission === 'unsupported' ? 'Requires a supported browser and a secure connection.'
+            : permission === 'denied' ? 'Allow notifications in your browser’s site settings, then reopen Settings.'
+            : asking ? 'Waiting for browser permission…'
+            : 'Get a session alert when Fokusin is in the background.'}
+        </p>
+      </div>
+      <Switch name="desktopNotifications" aria-label={labels.desktopNotifications}
+        aria-describedby="notification-help" checked={checked} disabled={blocked || asking}
+        onCheckedChange={toggle} />
+    </div>
+  )
+}
+
 export function SettingsDialog() {
   const [open, setOpen] = useState(false)
   const settings = useStore((s) => s.settings)
@@ -66,7 +109,9 @@ export function SettingsDialog() {
             </label>
           ))}
           <hr className="my-[14px] text-line" />
-          {switches.map((key) => (
+          {switches.map((key) => key === 'desktopNotifications' ? (
+            <DesktopNotifications key={key} enabled={settings.desktopNotifications} />
+          ) : (
             <label className="flex min-h-12 items-center justify-between text-[14px]" key={key}>
               {labels[key]}
               <Switch aria-label={labels[key]} name={key} defaultChecked={settings[key]} />

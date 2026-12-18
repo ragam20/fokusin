@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useStore, reconcile } from '@/app/store'
 import alarm from '@/assets/audio/freesound_community-sci-fi-alarm-95054.mp3'
 import door from '@/assets/audio/freesound_community-sci-fi-door-14782.mp3'
+import { watchNotificationFocus } from '../utils/desktop-notifications'
 import { remaining, type TimerMode } from '@/features/timer/utils/engine'
 
 let audio: AudioContext | undefined
@@ -39,6 +40,10 @@ function playNotification(finishedMode: TimerMode) {
 
 export function useTimer() {
   const timer = useStore((s) => s.timer)
+  const notifications = useStore((s) => s.settings.desktopNotifications)
+  useEffect(() => {
+    if (notifications) return watchNotificationFocus()
+  }, [notifications])
   const [now, setNow] = useState(Date.now)
   const [pulse, setPulse] = useState(0)
   useEffect(() => {

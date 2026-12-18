@@ -32,10 +32,10 @@ export function App() {
                 <circle cx="24" cy="24" r="5" fill="currentColor" />
               </g>
             </svg>
-            Fokusin
+            <span className="narrow:hidden">Fokusin</span>
           </div>
           <JourneyDialog />
-          <div className="flex items-center">
+          <div className="flex items-center gap-2 phone:gap-1">
             <SettingsDialog />
           </div>
         </header>

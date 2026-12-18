@@ -1,4 +1,4 @@
-import { iconButton, panel } from '@/components/ui/styles'
+import { iconButton } from '@/components/ui/styles'
 import { useEffect, useRef, useState } from 'react'
 import { Check, CircleCheck, Clock3, Pencil, Rocket, Target, X } from 'lucide-react'
 import { AnimatePresence, motion } from 'motion/react'
@@ -28,7 +28,7 @@ export function DailyMission({ reduced }: { reduced: boolean }) {
   }
 
   return (
-    <div className={`${panel} group/mission pt-3 pb-5 [--signal:var(--accent)] data-[complete=true]:[--signal:var(--color-success)]`} role="region" aria-label="Daily Mission" data-complete={complete}>
+    <div className={`relative group/mission border-b border-line pt-3 pb-5 [--signal:var(--accent)] data-[complete=true]:[--signal:var(--color-success)]`} role="region" aria-label="Daily Mission" data-complete={complete}>
       <AnimatePresence initial={false}>
         {complete && !reduced && (
           <motion.div className="pointer-events-none absolute inset-0 rounded-[inherit] shadow-[inset_0_0_28px_#34d39941,0_0_22px_#34d39924]" aria-hidden="true"

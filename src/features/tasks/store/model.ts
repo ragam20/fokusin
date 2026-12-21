@@ -35,7 +35,7 @@ export function taskSlice(input?: Partial<Tasks>): Tasks {
     activeId: tasks.find((t) => !t.completed && t.id === input?.activeId)?.id ?? null,
   }
 }
-export type TaskAction = 'save' | 'toggle' | 'delete' | 'select' | 'credit'
+export type TaskAction = 'save' | 'toggle' | 'delete' | 'select' | 'credit' | 'resetSessions'
 export function edit(
   { tasks, activeId }: Tasks,
   action: TaskAction,
@@ -59,6 +59,7 @@ export function edit(
         if (t === target) {
           if (action === 'save' && title) return { ...t, title }
           if (action === 'toggle') return { ...t, completed: !t.completed }
+          if (action === 'resetSessions') return { ...t, completedPomodoros: 0 }
           if (action === 'credit' && !t.completed)
             return { ...t, completedPomodoros: t.completedPomodoros + 1 }
         }

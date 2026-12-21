@@ -15,6 +15,7 @@ Pick a task, put on a soundscape, and start the timer. With Auto Journey enabled
 
 - **Timer** — Start with 25 minutes of focus, a 5-minute short break, and a 15-minute long break after four focus sessions. Customize durations, automatic starts, sounds, and desktop notifications in **Settings**.
 - **Tasks** — Select a task to pin it above the list. If you switch tasks mid-session, the task selected when the timer finishes gets the credit.
+- **Reset sessions** — Open a task’s **⋯** menu and choose **Reset sessions** to set its count to zero. This also works on completed tasks and leaves the timer, Daily Mission, and Auto Journey progress intact.
 - **Daily Mission** — Aim for eight sessions a day or set your own target from 1 to 50. Progress resets at local midnight and your target carries over.
 
 ## Music

@@ -1,7 +1,7 @@
 import { iconButton } from '@/components/ui/styles'
 import { useRef, useState } from 'react'
 import { DropdownMenu as Menu } from 'radix-ui'
-import { ArrowRight, Check, ChevronDown, CircleCheck, Ellipsis, ListChecks, Pencil, Plus, Timer, Trash2, X } from 'lucide-react'
+import { ArrowRight, Check, ChevronDown, CircleCheck, Ellipsis, ListChecks, Pencil, Plus, RotateCcw, Timer, Trash2, X } from 'lucide-react'
 import { AnimatePresence, motion, useIsPresent, usePresenceData } from 'motion/react'
 import { useStore, task } from '@/app/store'
 import type { Task } from '../store/model'
@@ -150,6 +150,10 @@ export function TaskPanel() {
                   p-[5px] shadow-[0_12px_30px_#0007] [&_svg]:w-4
                 " align="end" sideOffset={4} collisionPadding={8}>
                   <Menu.Item className={menuItem} onSelect={() => setEditing(t.id)}><Pencil /> Edit</Menu.Item>
+                  <Menu.Item className={`${menuItem} data-disabled:cursor-default data-disabled:opacity-50`}
+                    disabled={t.completedPomodoros === 0} onSelect={() => task('resetSessions', t.id)}>
+                    <RotateCcw /> Reset sessions
+                  </Menu.Item>
                   <Menu.Item className={menuItem} onSelect={() => task('delete', t.id)}><Trash2 /> Delete</Menu.Item>
                 </Menu.Content>
               </Menu.Portal>

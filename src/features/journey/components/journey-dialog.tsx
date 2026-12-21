@@ -7,6 +7,7 @@ import { nextPlanet, planets } from '../store/model'
 import { FlightPath } from './flight-path'
 import { destinations } from '../destinations'
 import { RouteEditor } from './route-editor'
+import { ColorEditor } from './color-editor'
 import './journey.css'
 
 const tab = `border-b-2 border-transparent py-3 text-[14px] font-[550] text-quiet data-[state=active]:border-current
@@ -49,9 +50,10 @@ export function JourneyDialog() {
       " closeLabel="Close Space Journey">
         <DialogTitle><Orbit className="text-accent" size={24} /> Space Journey</DialogTitle>
         <Tabs.Root defaultValue="destinations">
-          <Tabs.List className="mt-[15px] mb-[18px] flex items-center gap-[22px] border-b border-line" aria-label="Journey controls">
+          <Tabs.List className="mt-[15px] mb-[18px] flex items-center gap-[22px] border-b border-line phone:justify-between phone:gap-2" aria-label="Journey controls">
             <Tabs.Trigger className={tab} value="destinations">Destinations</Tabs.Trigger>
             <Tabs.Trigger className={tab} value="route">Auto Journey</Tabs.Trigger>
+            <Tabs.Trigger className={tab} value="colors">Colors</Tabs.Trigger>
           </Tabs.List>
           <Tabs.Content value="destinations" className="grid grid-cols-2 gap-3 data-[state=inactive]:hidden small-screen:gap-[9px]">
             {planets.map((id) => {
@@ -106,6 +108,9 @@ export function JourneyDialog() {
           </Tabs.Content>
           <Tabs.Content className="data-[state=inactive]:hidden" value="route" forceMount>
             <RouteEditor journey={journey} total={total} close={() => setOpen(false)} />
+          </Tabs.Content>
+          <Tabs.Content value="colors">
+            <ColorEditor journey={journey} />
           </Tabs.Content>
         </Tabs.Root>
         <p className="mt-[18px] flex items-center justify-center gap-2.5 text-[13px]">

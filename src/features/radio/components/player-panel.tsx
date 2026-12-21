@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Heart, Pause, Play, Repeat, Repeat1, Shuffle, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react'
-import { useStore } from '@/app/store'
+import { selectAccent, selectPalette, useStore } from '@/app/store'
 import { Switch } from '@/components/ui/switch'
 import { usePlayback, useRadio } from '../store/radio'
 import { analyser, seek, skip, toggle } from '../utils/player'
@@ -9,6 +9,9 @@ import { Library, favorite } from './library'
 export function Spectrum({ live, small, decorative }: { live: boolean; small?: boolean; decorative?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null)
   const reduced = useStore(s => s.settings.reduce)
+  const accent = useStore(selectAccent)
+  const palette = useStore(selectPalette)
+  const secondary = accent === palette.longBreak ? palette.focus : palette.longBreak
   useEffect(() => {
     const canvas = ref.current!
     const ctx = canvas.getContext('2d')
@@ -30,7 +33,7 @@ export function Spectrum({ live, small, decorative }: { live: boolean; small?: b
           : dynamic ? 0.25 + 0.65 * Math.sin(i * 1.7 + time * (1 + i % 3 / 5)) ** 2
           : 0.14 + 0.12 * Math.sin(i * 0.7) ** 2
         const h = 4 + level * (82 - 2 * distance)
-        ctx.fillStyle = i < count / 2 ? '#25e4ff' : '#a68aff'
+        ctx.fillStyle = i < count / 2 ? accent : secondary
         ctx.fillRect(i * 10, 44 - h / 2, 5, h)
       }
       if (dynamic) frame = requestAnimationFrame(draw)
@@ -44,7 +47,7 @@ export function Spectrum({ live, small, decorative }: { live: boolean; small?: b
       motion.removeEventListener('change', restart)
       document.removeEventListener('visibilitychange', restart)
     }
-  }, [live, reduced, decorative, small])
+  }, [live, reduced, decorative, small, accent, secondary])
   return <canvas aria-hidden ref={ref} width={small ? 90 : 600} height={88} className={small ? 'h-6 w-8 shrink-0' : 'w-full'} />
 }
 
@@ -83,7 +86,7 @@ export function PlayerPanel({ active }: { active: boolean }) {
       <div className="flex items-center justify-evenly [&_button]:size-10 [&_button]:rounded-full [&_button[aria-pressed=true]]:text-accent">
         <button aria-label="Shuffle" aria-pressed={shuffle} onClick={() => set({ shuffle: !shuffle })}><Shuffle size={17}/></button>
         <button aria-label="Previous track" disabled={!track} onClick={() => skip(-1)}><SkipBack size={19}/></button>
-        <button className="size-12! bg-accent text-base shadow-[0_0_24px_#00e5ff38] hover:bg-white hover:text-base"
+        <button className="size-12! bg-accent text-base shadow-[0_0_24px_color-mix(in_srgb,var(--accent)_22%,transparent)] hover:bg-white hover:text-base"
           disabled={!track} aria-label={busy ? 'Pause music' : 'Play music'} onClick={toggle}>
           {busy ? <Pause fill="#03131b" color="#03131b"/> : <Play fill="#03131b" color="#03131b"/>}
         </button>

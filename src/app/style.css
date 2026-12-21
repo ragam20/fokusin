@@ -25,18 +25,19 @@
   --font-mono: 'JetBrains Mono Variable', monospace;
   --font-heading: 'Space Grotesk Variable', Arial, sans-serif;
 }
+@property --accent {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #00e5ff;
+}
 :root {
   color-scheme: dark;
   background: var(--color-base);
   color: var(--color-copy);
   font: 15px var(--font-sans);
-  --accent: var(--color-focus);
 }
-:root:has([data-mode='shortBreak']) {
-  --accent: #bb9aff;
-}
-:root:has([data-mode='longBreak']) {
-  --accent: #a39bff;
+@media (prefers-reduced-motion: no-preference) {
+  :root:has([data-reduced='false']) { transition: --accent .6s ease; }
 }
 
 @layer base {
@@ -74,7 +75,7 @@
 
 .reactor {
   background: radial-gradient(circle closest-side, transparent 60%, color-mix(in srgb, var(--accent) 18%, transparent) 78%, transparent 100%);
-  transition: color .9s, opacity .6s;
+  transition: opacity .6s;
   animation: assemble .9s ease-out;
 }
 @keyframes assemble {

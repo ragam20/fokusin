@@ -31,20 +31,28 @@ YouTube videos stay visible when you switch between **Tasks** and **Music**. Swi
 
 ## Space Journey
 
-Choose Earth, the Moon, Mars, Jupiter, Saturn, Nebula (Cosmic Bloom), Crescent Nebula (NGC 6888), Butterfly Nebula (NGC 6302), or Whirlpool Galaxy (M51) from the planet menu in the header. To try **Auto Journey**, set your route to Earth → Mars → Saturn with two sessions per stop. Finish four focus sessions to reach Saturn.
+Open the planet menu in the header to explore [all nine destinations](docs/img/journey-gallery.webp). Choose **Travel here** to switch immediately. To try **Auto Journey**, start on Earth and set your route to Earth → Mars → Saturn with two sessions per stop. Finish four focus sessions to reach Saturn.
 
 In **Whirlpool Galaxy**, a soft glow follows a spiral arm while pink star clusters brighten and fade. The desktop, mobile, and gallery images are AI-generated interpretations of [this M51 reference image](https://npr.brightspotcdn.com/dims4/default/e8f40ff/2147483647/strip/true/crop/2382x1650+0+0/resize/1760x1220!/format/webp/quality/90/?url=https%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Fc7%2Fbb%2Facea0d8549258894fa49cb18ab1b%2Fscreenshot-2023-10-27-at-4-56-23-pm.png). To add Whirlpool to a saved route, open **Auto Journey**, choose **Add Whirlpool**, and save your changes.
 
 The reactor rings follow the countdown and change color during breaks. Watch for satellites, starfighters, and meteor showers, or turn on **Reduce motion** for a quieter view. A lightweight timer display takes over when WebGL is unavailable.
 
-<details>
-<summary>More screenshots · Breaks, Space Journey, and Settings</summary>
+### Journey Colors
 
-| Short break | Long break |
+Open **Space Journey → Colors** to give each destination its own accent. Choose a destination, then pick a preset to preview all three timer modes. Fokusin saves your choice immediately and applies it whenever you arrive, including on Auto Journey.
+
+| Whirlpool Galaxy with Azure (default) | Whirlpool Galaxy with Rose |
 | --- | --- |
-| ![Five-minute short break with a violet reactor](docs/img/screenshot-2026-12-18_13-09-15-google-chrome.png) | ![Fifteen-minute long break above Earth’s horizon](docs/img/screenshot-2026-12-18_13-09-27-google-chrome.png) |
-| **Space Journey** | **Settings** |
-| ![Destination gallery for Earth, the Moon, Mars, Jupiter, and Saturn](docs/img/screenshot-2026-12-18_13-09-47-google-chrome.png) | ![Timer durations, automatic starts, sound, and animation settings](docs/img/screenshot-2026-12-18_13-10-25-google-chrome.png) |
+| ![Blue Focus timer and task controls with Azure](docs/img/whirlpool-azure.webp) | ![Pink Focus timer and task controls with Rose against the same galaxy](docs/img/whirlpool-rose.webp) |
+
+The [Journey Colors guide](docs/journey-colors.md) shows the desktop and mobile controls, lists all nine presets, and explains how to reset one destination.
+
+<details>
+<summary>More screenshots · Breaks with Rose and timer settings</summary>
+
+| Short break | Long break | Settings |
+| --- | --- | --- |
+| ![Five-minute break with a light pink ring](docs/img/short-break.webp) | ![Fifteen-minute break with a violet ring](docs/img/long-break.webp) | ![Timer durations, automatic starts, sound, and animation settings](docs/img/screenshot-2026-12-18_13-10-25-google-chrome.png) |
 
 </details>
 
@@ -70,7 +78,7 @@ Open the local URL printed by Vite.
 
 ## Storage and privacy
 
-Fokusin saves the timer, tasks, daily progress, travel route, and settings in local storage under `fokusin`. The music queue, favorites, and playback preferences use `fokusin-radio`. Imported audio files stay in IndexedDB.
+Fokusin saves the timer, tasks, daily progress, travel route, destination colors, and settings in local storage under `fokusin`. The music queue, favorites, and playback preferences use `fokusin-radio`. Imported audio files stay in IndexedDB.
 
 A running timer uses its saved end time to recover after a refresh. If it expired while you were away, Fokusin counts the session once and applies your auto-start settings when you return.
 

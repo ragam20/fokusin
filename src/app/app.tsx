@@ -1,15 +1,22 @@
+import { useLayoutEffect } from 'react'
 import { MotionConfig, useReducedMotion } from 'motion/react'
 import { JourneyDialog } from '@/features/journey/components/journey-dialog'
-import { useStore, storageHealth } from './store'
+import { selectAccent, useStore, storageHealth } from './store'
 import { SettingsDialog } from '@/features/settings/components/settings-dialog'
 import { SpaceshipCursor } from '@/components/animation/spaceship-cursor'
 import { Dashboard } from './pages/dashboard/dashboard'
 
 export function App() {
   const { mode, status } = useStore((s) => s.timer)
+  const accent = useStore(selectAccent)
   const reduce = useStore((s) => s.settings.reduce)
   const reduced = !!useReducedMotion() || reduce
   const failed = storageHealth((s) => s.failed)
+  useLayoutEffect(() => {
+    // Dialogs and menus are portalled outside the app container.
+    document.documentElement.style.setProperty('--accent', accent)
+  }, [accent])
+
   return (
     <MotionConfig
       reducedMotion={reduced ? 'always' : 'never'}

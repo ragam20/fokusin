@@ -83,11 +83,28 @@
     --dial: min(88vw, 490px);
     --dial-gap: 24px;
   }
-  [data-mode]:has(main[data-video="true"]) {
+  [data-timer-view="full"]:has(main[data-video="true"]) {
     --dial: clamp(220px, min(72vw, 39svh), 380px);
     --dial-gap: 12px;
   }
   [data-mode]:has(.whirlpool-sky) { --dial-bottom: clamp(72px, 22vw, 136px); }
+  /* The stacked player and its bottom margin precede the timer. */
+  [data-mode]:has(main[data-video="true"]):has(.whirlpool-sky) { --video-offset: 254px; }
+}
+[data-timer-view="compact"] {
+  --dial: 260px;
+  --dial-gap: 16px;
+}
+[data-timer-view="timerOnly"], [data-timer-view="flip"] {
+  --dial: 232px;
+  --dial-width: min(94%, 520px);
+}
+@media (max-width: 520px) {
+  [data-timer-view="compact"] { --dial: 190px; --dial-gap: 12px; }
+  [data-timer-view="timerOnly"], [data-timer-view="flip"] {
+    --dial: clamp(160px, 42vw, 196px);
+    --dial-gap: 16px;
+  }
 }
 
 .reactor {
@@ -95,6 +112,33 @@
   transition: opacity .6s;
   animation: assemble .9s ease-out;
 }
+[data-timer-view="compact"] .reactor {
+  background: radial-gradient(circle closest-side, transparent 72%, color-mix(in srgb, var(--accent) 10%, transparent) 88%, transparent 100%);
+}
+.compact-glass {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  /* Match the Compact lens with radius 223 in the 500-unit SVG. */
+  height: 89.2%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #061225d9;
+  box-shadow: inset 0 0 22px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+@supports (backdrop-filter: blur(12px)) {
+  .compact-glass {
+    background: #06122580;
+    backdrop-filter: blur(12px);
+  }
+}
+.electron {
+  animation: electron-orbit 20s linear infinite;
+  filter: drop-shadow(0 0 6px currentColor);
+}
+g:last-child > .electron { animation-duration: 24s; }
+@keyframes electron-orbit { to { stroke-dashoffset: -1000; } }
 @keyframes assemble {
   from { opacity: 0; transform: scale(.9) rotate(-9deg); }
 }
@@ -102,8 +146,8 @@
 .glow {
   filter: drop-shadow(0 0 3px currentColor) drop-shadow(0 0 10px currentColor);
 }
-[data-mode] .orbits { transition: scale .55s ease-out; }
-[data-status='paused'] .orbits { scale: .98; }
+[data-mode] :is(.orbits, .compact-glass) { transition: scale .55s ease-out; }
+[data-status='paused'] :is(.orbits, .compact-glass) { scale: .98; }
 .pulse, .ignition {
   position: absolute;
   top: 50%;

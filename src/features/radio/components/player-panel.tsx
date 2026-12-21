@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { Heart, Pause, Play, Repeat, Repeat1, Shuffle, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react'
+import { motion } from 'motion/react'
 import { selectAccent, selectPalette, useStore } from '@/app/store'
 import { Switch } from '@/components/ui/switch'
 import { usePlayback, useRadio } from '../store/radio'
@@ -55,7 +56,7 @@ function time(seconds: number) {
   return Math.floor(seconds / 60) + ':' + String(Math.floor(seconds % 60)).padStart(2, '0')
 }
 
-export function PlayerPanel({ active }: { active: boolean }) {
+export function PlayerPanel({ active, expanded }: { active: boolean; expanded: boolean }) {
   const { queue, current, muted, volume, shuffle, repeat, sync } = useRadio()
   const { time: position, duration, loading, playing, warning, error } = usePlayback()
   const track = queue.find(t => t.id === current)
@@ -65,8 +66,11 @@ export function PlayerPanel({ active }: { active: boolean }) {
   return (
     <div className="pb-5 [&_button:disabled]:opacity-40">
       <div className="my-3 rounded-2xl border border-line bg-[radial-gradient(ellipse_at_top,#12325626,#060e2026)] p-4">
-        <Spectrum live={active && playing} decorative={track?.kind === 'youtube' || track?.kind === 'url'}/>
-        <div className="mt-2 flex items-center justify-center gap-2">
+        <motion.div className="overflow-hidden" initial={false}
+          animate={{ height: expanded ? 0 : 'auto', opacity: expanded ? 0 : 1, marginBottom: expanded ? 0 : 8 }}>
+          <Spectrum live={active && playing && !expanded} decorative={track?.kind === 'youtube' || track?.kind === 'url'}/>
+        </motion.div>
+        <div className="flex items-center justify-center gap-2">
           <strong title={track?.title} className="truncate font-heading text-lg">{track?.title ?? 'Tune into orbit'}</strong>
           {track && <button aria-label="Favorite current track" aria-pressed={!!track.favorite}
             className="size-8 shrink-0 rounded-full aria-pressed:text-accent" onClick={() => favorite(track)}>
@@ -105,7 +109,7 @@ export function PlayerPanel({ active }: { active: boolean }) {
         {Math.round(muted ? 0 : volume * 100)}%
       </div>
       {(error || warning) && <p role="status" className="mb-2 text-xs break-words text-amber-200">{error} {warning}</p>}
-      <Library />
+      <Library expanded={expanded} />
       <label className="mt-4 flex items-center justify-between border-t border-line pt-4 text-sm">
         Sync with focus timer
         <Switch checked={sync} onCheckedChange={sync => set({ sync })}/>

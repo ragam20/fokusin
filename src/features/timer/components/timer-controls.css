@@ -1,3 +1,7 @@
+.timer-controls > button {
+  transition: width .35s var(--ease-in-out), height .35s var(--ease-in-out),
+    background .18s, color .18s, border-color .18s, box-shadow .18s, translate .18s;
+}
 .launch {
   --cut: polygon(14px 0, calc(100% - 14px) 0, 100% 14px, 100% calc(100% - 14px),
     calc(100% - 14px) 100%, 14px 100%, 0 calc(100% - 14px), 0 14px);
@@ -68,3 +72,6 @@
   .launch-face { padding: 0 12px; }
   .launch-face::before, .launch-face::after { width: 9px; height: 13px; }
 }
+[data-timer-view="compact"] .launch-face { padding: 0 9px; }
+[data-timer-view="compact"] .launch-face::before,
+[data-timer-view="compact"] .launch-face::after { width: 8px; height: 11px; }

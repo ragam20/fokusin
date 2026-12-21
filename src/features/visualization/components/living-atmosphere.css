@@ -219,7 +219,8 @@
     width: 132%;
     left: 50%;
     /* Header, dashboard padding and mode tabs precede the dial. */
-    top: calc(153px + var(--dial-gap) + var(--dial) + var(--dial-bottom) / 2 - 4px);
+    top: calc(var(--video-offset, 0px) + 153px + var(--dial-gap) + var(--dial) + var(--dial-bottom) / 2 - 4px);
+    transition: top .35s var(--ease-in-out);
   }
   .whirlpool-lights i { width: 7%; }
 }

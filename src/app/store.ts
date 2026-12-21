@@ -127,6 +127,8 @@ export function control(action: Action) {
 }
 export const task = (action: TaskAction, key?: string, title?: string) =>
   commit((s) => edit(s, action, key, title))
+export const setTimerView = (timerView: Settings['timerView']) =>
+  commit(({ settings }) => ({ settings: { ...settings, timerView } }))
 export const configure = (input: Settings) =>
   commit(({ timer }, now) => {
     const settings = restoreSettings(input)

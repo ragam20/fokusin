@@ -8,6 +8,8 @@ export const iconButton = `flex-none rounded-[9px] text-quiet [&_svg]:w-[17px] w
 export const secondaryButton = `h-[42px] rounded-xl border border-line bg-glass px-4 text-[14px] font-medium text-copy
   hover:border-[#7594b8] hover:bg-[#14243b] hover:text-white`
 
+export const headerButton = `${secondaryButton} stacked:w-[42px] stacked:px-0 stacked:[&_span]:hidden`
+
 export const primaryButton = `h-11 rounded-xl bg-[linear-gradient(110deg,color-mix(in_srgb,var(--accent),white_26%),var(--accent))]
   px-[22px] font-heading text-[16px] font-[650] text-[#03131b]
   hover:[background:color-mix(in_srgb,var(--accent),white_36%)] hover:text-[#050810]

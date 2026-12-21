@@ -1,3 +1,4 @@
+import { ListContent, ListToggle } from '@/components/ui/collapsible-list'
 import { iconButton } from '@/components/ui/styles'
 import { useRef, useState } from 'react'
 import { DropdownMenu as Menu } from 'radix-ui'
@@ -7,7 +8,7 @@ import { useStore, task } from '@/app/store'
 import type { Task } from '../store/model'
 import { EmptyOrbit } from './empty-orbit'
 
-const selectedRow = `sticky top-0 z-10 rounded-[14px] border border-accent/46 px-1.5 pt-[13px] stacked:relative
+const selectedRow = `rounded-[14px] border border-accent/46 px-1.5 pt-[13px]
   bg-[linear-gradient(115deg,color-mix(in_srgb,var(--accent)_2.4%,#061528_17.6%),#0b192e33_90%)] backdrop-blur-sm`
 
 const addButtonStyle = `flex-none rounded-[9px] text-accent bg-[color-mix(in_srgb,var(--accent)_10%,#07182c)] border
@@ -43,7 +44,8 @@ export function TaskPanel() {
   const tasks = useStore((s) => s.tasks)
   const activeId = useStore((s) => s.activeId)
   const [editing, setEditing] = useState<string | null>(null)
-  const [expanded, setExpanded] = useState(false)
+  const [listOpen, setListOpen] = useState(true)
+  const [completedOpen, setCompletedOpen] = useState(false)
   const addButton = useRef<HTMLButtonElement>(null)
   const pending = tasks.filter((t) => !t.completed)
   const completed = tasks.filter((t) => t.completed)
@@ -74,6 +76,7 @@ export function TaskPanel() {
           e.preventDefault()
           const title = String(new FormData(e.currentTarget).get('title')).trim()
           if (!title) return
+          if (!t) setListOpen(true)
           void task('save', t?.id, title)
           closeEditor()
         }}
@@ -165,8 +168,9 @@ export function TaskPanel() {
   }
 
   return (
-    <aside data-empty={empty} aria-label="Tasks" className={`relative flex min-w-0 flex-1 flex-col py-4 [&>form]:mt-3`}>
-      <div className="flex min-h-10 shrink-0 items-center justify-between border-b border-line pb-3">
+    <aside data-empty={empty} aria-label="Tasks" className="relative flex min-w-0 flex-1 flex-col py-4">
+      <div className={`flex min-h-10 shrink-0 items-center justify-between transition-[padding-bottom] duration-200
+        ${listOpen || empty ? 'border-b border-line pb-3' : ''}`}>
         <h2 className="gap-[9px] text-[21px]">
           <ListChecks className="text-accent" size={22} /> Tasks {!empty && <span className="
             rounded-lg border border-line bg-[#b0c6fe12] px-2 py-0.5 font-mono text-[13px] font-normal
@@ -174,10 +178,16 @@ export function TaskPanel() {
           ">{pending.length}</span>}
         </h2>
         {!empty && (
-          <button className={addButtonStyle} ref={addButton} aria-label="New task"
-            onClick={() => setEditing('new')}>
-            <Plus size={20} />
-          </button>
+          <div className="flex items-center gap-1">
+            <button className={addButtonStyle} ref={addButton} aria-label="New task"
+              onClick={() => {
+                setListOpen(true)
+                setEditing('new')
+              }}>
+              <Plus size={20} />
+            </button>
+            <ListToggle list="task" open={listOpen} onToggle={() => setListOpen(!listOpen)} />
+          </div>
         )}
       </div>
       {empty ? (
@@ -188,8 +198,8 @@ export function TaskPanel() {
           {form()}
         </div>
       ) : (
-        <>
-          {editing === 'new' && form()}
+        <ListContent list="task" open={listOpen}>
+          {editing === 'new' && <div className="pt-3">{form()}</div>}
           <motion.ul layoutScroll className="
             -mx-1.5 mt-3 px-1.5 pb-1
             [&_li[data-active=false]+li[data-active=false]]:border-t
@@ -205,10 +215,10 @@ export function TaskPanel() {
                   h-11 w-full rounded-lg px-2 text-[14px] text-quiet [&>svg:first-child]:text-success
                   [&>svg:last-child]:ml-auto [&>svg:last-child]:transition-transform
                   aria-expanded:[&>svg:last-child]:rotate-180
-                " aria-expanded={expanded} onClick={() => setExpanded(!expanded)}>
+                " aria-expanded={completedOpen} onClick={() => setCompletedOpen(!completedOpen)}>
                   <CircleCheck size={17} /> Completed ({completed.length}) <ChevronDown size={17} />
                 </button>
-                {expanded && (
+                {completedOpen && (
                   <ul>
                     <AnimatePresence initial={false}>{completed.map(row)}</AnimatePresence>
                   </ul>
@@ -216,7 +226,7 @@ export function TaskPanel() {
               </li>
             )}
           </motion.ul>
-        </>
+        </ListContent>
       )}
     </aside>
   )

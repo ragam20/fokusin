@@ -78,7 +78,7 @@ export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean
         pointer-events-none fixed inset-0 -z-10 overflow-clip bg-base transition-opacity duration-700
         [--planet-width:100%] [--planet-height:106%] [--planet-anchor:0%]
         group-data-[status=paused]/app:opacity-[.68] stacked:absolute
-        stacked:h-[min(970px,calc(88vw+434px))] stacked:[--planet-width:max(100%,960px)]
+        stacked:h-[calc(min(970px,88vw+434px)+var(--video-offset,0px))] stacked:[--planet-width:max(100%,960px)]
         stacked:[--planet-height:100%] stacked:[--planet-anchor:17%]
         stacked:[mask-image:linear-gradient(black_84%,transparent)]
       " aria-hidden="true">

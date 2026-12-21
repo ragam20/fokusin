@@ -55,9 +55,12 @@ export function LivingAtmosphere({ mode, status, pulse, reduced, whirlpool }: Pr
       </picture>
       {!reduced && (
         <div className="whirlpool-lights absolute inset-0 mix-blend-screen">
-          <i className="left-[23.4%] top-[41%] stacked:left-[52.4%] stacked:top-[58.7%]" />
-          <i className="left-[3.5%] top-[63.5%] stacked:left-[22.3%] stacked:top-[48.8%]" />
-          <i className="left-[17.5%] top-[81%] stacked:left-[47%] stacked:top-[74%]" />
+          <div className="whirlpool-disk"><span /></div>
+          <i className="left-[11.2%] top-[57%] stacked:left-[12.9%] stacked:top-[74.1%]" />
+          <i className="left-[17.4%] top-[56.2%] stacked:left-[26%] stacked:top-[72.9%]" />
+          <i className="left-[68.7%] top-[45.2%] stacked:left-[70.9%] stacked:top-[70.2%]" />
+          <i className="left-[23.1%] top-[24.6%] stacked:left-[19.9%] stacked:top-[62.9%]" />
+          <i className="left-[60.1%] top-[75.9%] stacked:left-[86.5%] stacked:top-[76.1%]" />
         </div>
       )}
     </div>

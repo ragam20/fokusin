@@ -49,6 +49,7 @@ function DashboardTabs({ reduced }: { reduced: boolean }) {
 
   return (
     <Tabs.Root value={tab} onValueChange={setTab} className={`${panel} flex min-h-0 flex-1 flex-col overflow-hidden px-0!
+      group-has-[.whirlpool-sky]/app:bg-[#02081999]
       stacked:mt-9 stacked:w-[min(92%,570px)] stacked:flex-none`}>
       <Tabs.List aria-label="Dashboard" className="flex shrink-0 border-b border-line bg-[#061225]/5 p-1.5">
         {(['tasks', 'music'] as const).map(value => (

@@ -73,6 +73,23 @@
   }
 }
 
+/* The timer and the sky behind it share the same dial geometry. */
+[data-mode] {
+  --dial: clamp(338px, min(43vw, 56svh), 570px);
+  --dial-gap: clamp(16px, 3svh, 32px);
+}
+@media (max-width: 900px) {
+  [data-mode] {
+    --dial: min(88vw, 490px);
+    --dial-gap: 24px;
+  }
+  [data-mode]:has(main[data-video="true"]) {
+    --dial: clamp(220px, min(72vw, 39svh), 380px);
+    --dial-gap: 12px;
+  }
+  [data-mode]:has(.whirlpool-sky) { --dial-bottom: clamp(72px, 22vw, 136px); }
+}
+
 .reactor {
   background: radial-gradient(circle closest-side, transparent 60%, color-mix(in srgb, var(--accent) 18%, transparent) 78%, transparent 100%);
   transition: opacity .6s;

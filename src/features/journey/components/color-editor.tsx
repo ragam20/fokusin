@@ -64,7 +64,10 @@ export function ColorEditor({ journey }: { journey: JourneyState }) {
           <RotateCcw size={14} /> Reset to default
         </button>
       </div>
-      <div className="grid grid-cols-3 rounded-[15px] border border-line bg-base bg-cover bg-center pt-6 pb-4"
+      <div data-destination={id} className="
+        grid grid-cols-3 rounded-[15px] border border-line bg-base bg-cover bg-center pt-6 pb-4
+        data-[destination=whirlpool]:bg-left data-[destination=whirlpool]:bg-size-[133%_auto]
+      "
         style={{ backgroundImage: `linear-gradient(#03091466, #030914df), url("${destinations[id].thumb}")` }}>
         {preview.map(({ mode, label, Icon }) => (
           <div key={mode} className="flex flex-col items-center gap-3.5 text-[14px] font-medium phone:text-[12px]">

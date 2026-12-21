@@ -1,28 +1,37 @@
+import { useLayoutEffect } from 'react'
 import { MotionConfig, useReducedMotion } from 'motion/react'
 import { JourneyDialog } from '@/features/journey/components/journey-dialog'
-import { useStore, storageHealth } from './store'
+import { selectAccent, useStore, storageHealth } from './store'
 import { SettingsDialog } from '@/features/settings/components/settings-dialog'
+import { TimerViewDialog } from '@/features/timer/components/timer-view-dialog'
 import { SpaceshipCursor } from '@/components/animation/spaceship-cursor'
 import { Dashboard } from './pages/dashboard/dashboard'
 
 export function App() {
   const { mode, status } = useStore((s) => s.timer)
-  const reduce = useStore((s) => s.settings.reduce)
+  const accent = useStore(selectAccent)
+  const { reduce, timerView } = useStore((s) => s.settings)
   const reduced = !!useReducedMotion() || reduce
   const failed = storageHealth((s) => s.failed)
+  useLayoutEffect(() => {
+    // Dialogs and menus are portalled outside the app container.
+    document.documentElement.style.setProperty('--accent', accent)
+  }, [accent])
+
   return (
     <MotionConfig
       reducedMotion={reduced ? 'always' : 'never'}
       transition={{ duration: reduced ? 0 : 0.24 }}
     >
-      <div className="group/app relative isolate min-h-svh overflow-clip" data-mode={mode} data-status={status} data-reduced={reduced}>
+      <div className="group/app relative isolate min-h-svh overflow-clip" data-mode={mode} data-status={status}
+        data-reduced={reduced} data-timer-view={timerView}>
         <header className="
           flex h-[clamp(76px,10svh,104px)] items-center justify-between px-[max(4.5vw,(100vw-1500px)/2)]
           stacked:h-[74px]
         ">
           <div className="
             flex items-center gap-2.5 font-heading text-[28px] font-[650] tracking-[-1.2px] text-white
-            phone:gap-1.5 phone:text-[23px]
+            stacked:gap-1.5 stacked:text-[23px]
           ">
             <svg className="text-accent drop-shadow-[0_0_10px_color-mix(in_srgb,var(--accent)_35%,transparent)] phone:w-9" width="44" height="44" viewBox="0 0 48 48" fill="none" aria-hidden="true">
               <circle cx="24" cy="24" r="15" stroke="currentColor" strokeWidth="3.5" />
@@ -32,10 +41,11 @@ export function App() {
                 <circle cx="24" cy="24" r="5" fill="currentColor" />
               </g>
             </svg>
-            <span className="narrow:hidden">Fokusin</span>
+            <span className="max-[440px]:sr-only">Fokusin</span>
           </div>
           <JourneyDialog />
           <div className="flex items-center gap-2 phone:gap-1">
+            <TimerViewDialog />
             <SettingsDialog />
           </div>
         </header>

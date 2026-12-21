@@ -48,3 +48,12 @@
   box-shadow: none;
   rotate: -28deg;
 }
+.world.whirlpool {
+  rotate: -12deg;
+  background:
+    linear-gradient(transparent 48%, #361f2c 50% 53%, transparent 55%),
+    radial-gradient(ellipse 30% 39%, #fffde7 15%, #ffb773 36%, transparent 82%),
+    radial-gradient(ellipse 55% 17%, #fff1d7 10%, #fbabbb 43%, #87bcff 74%, transparent);
+  box-shadow: none;
+  filter: drop-shadow(0 0 4px #6aabffaf);
+}

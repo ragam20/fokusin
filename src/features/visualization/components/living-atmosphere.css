@@ -140,3 +140,87 @@
   .aurora-veil, .rim-reflection { display: none; }
   .solar-rays { inset: 12%; }
 }
+
+/* Keep the core, dust and star clusters registered to each photograph. */
+.whirlpool-sky {
+  --core: 49.3%;
+  position: absolute;
+  width: 118%;
+  /* Keep the nucleus in the gap between the dial and the task panel. */
+  left: clamp(50%, 47% + 130px, 56%);
+  top: 50%;
+  translate: -50% calc(-1 * var(--core));
+  mask-image: linear-gradient(transparent, black 9% 91%, transparent);
+}
+.whirlpool-disk {
+  position: absolute;
+  top: var(--core);
+  width: 100%;
+  aspect-ratio: 10;
+  translate: 0 -50%;
+  rotate: -7.6deg;
+}
+.whirlpool-disk::before, .whirlpool-disk::after, .whirlpool-lights i {
+  content: '';
+  position: absolute;
+  translate: -50% -50%;
+}
+.whirlpool-disk::before {
+  left: 50%;
+  top: 47%;
+  width: 19%;
+  height: 130%;
+  background: radial-gradient(ellipse, #fff0b881, #ff944534 37%, transparent 70%);
+  animation: orbital-breath 9s ease-in-out infinite;
+}
+.whirlpool-disk::after {
+  top: 37%;
+  width: 20%;
+  height: 34%;
+  background: radial-gradient(ellipse, #c4eaff7d, #669cff36 37%, transparent 70%);
+  animation: disk-light 19s linear -9s infinite;
+}
+@keyframes disk-light {
+  from { transform: translateX(0); opacity: 0; }
+  12%, 88% { opacity: .85; }
+  to { transform: translateX(500%); opacity: 0; }
+}
+.whirlpool-disk span {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, #f2fcff 0.7px, transparent 1.6px) 0 0 / 63px 29px,
+    radial-gradient(circle, #9fd6ff 0.9px, transparent 1.8px) 0 0 / 37px 53px;
+  mask-image: radial-gradient(ellipse, black 15%, transparent 72%);
+  animation: disk-dust 14s linear infinite;
+}
+@keyframes disk-dust {
+  from { transform: translateX(-5%); opacity: 0; }
+  25%, 70% { opacity: .8; }
+  to { transform: translateX(5%); opacity: 0; }
+}
+.whirlpool-lights i {
+  width: 4%;
+  aspect-ratio: 1;
+  background: radial-gradient(#ffe0e2cc, #ff548663 15%, transparent 65%);
+  animation: solar-bloom 6s ease-in-out infinite;
+}
+.whirlpool-lights i:nth-of-type(2) { animation-duration: 8s; animation-delay: -4s; }
+.whirlpool-lights i:nth-of-type(3) { animation-duration: 5s; animation-delay: -1s; }
+.whirlpool-lights i:nth-of-type(n+4) {
+  background: radial-gradient(#fafdff 2%, #76baff70 8%, transparent 53%);
+  animation-duration: 4s;
+}
+.whirlpool-lights i:last-child { animation-delay: -2s; animation-duration: 7s; }
+
+@media (max-width: 900px) {
+  .whirlpool-sky {
+    --core: 71.7%;
+    width: 132%;
+    left: 50%;
+    /* Header, dashboard padding and mode tabs precede the dial. */
+    top: calc(var(--video-offset, 0px) + 153px + var(--dial-gap) + var(--dial) + var(--dial-bottom) / 2 - 4px);
+    transition: top .35s var(--ease-in-out);
+  }
+  .whirlpool-lights i { width: 7%; }
+}

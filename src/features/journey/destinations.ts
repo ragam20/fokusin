@@ -7,6 +7,9 @@ import crescentThumb from '@/assets/images/journey/crescent-thumb.webp'
 import nebula from '@/assets/images/journey/nebula.webp'
 import nebulaMobile from '@/assets/images/journey/nebula-mobile.webp'
 import nebulaThumb from '@/assets/images/journey/nebula-thumb.webp'
+import whirlpool from '@/assets/images/journey/whirlpool.webp'
+import whirlpoolMobile from '@/assets/images/journey/whirlpool-mobile.webp'
+import whirlpoolThumb from '@/assets/images/journey/whirlpool-thumb.webp'
 import earth from '@/assets/images/sunrise.webp'
 import moon from '@/assets/images/journey/moon.webp'
 import mars from '@/assets/images/journey/mars.webp'
@@ -31,5 +34,9 @@ export const destinations = {
   butterfly: {
     name: 'Butterfly', galleryName: 'Butterfly Nebula', title: 'NGC 6302',
     image: butterfly, mobile: butterflyMobile, thumb: butterflyThumb,
+  },
+  whirlpool: {
+    name: 'Whirlpool', galleryName: 'Whirlpool Galaxy', title: 'M51',
+    image: whirlpool, mobile: whirlpoolMobile, thumb: whirlpoolThumb,
   },
 }

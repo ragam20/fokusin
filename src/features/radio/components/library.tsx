@@ -1,6 +1,7 @@
 import { useMemo, useRef, useState } from 'react'
 import { Reorder, useDragControls } from 'motion/react'
 import { ArrowDown, ArrowUp, Check, FileMusic, GripVertical, Heart, Link, Pencil, Trash2, X } from 'lucide-react'
+import { ListContent, ListToggle } from '@/components/ui/collapsible-list'
 import { primaryButton, secondaryButton } from '@/components/ui/styles'
 import { id } from '@/lib/values'
 import { ambient, append, fileData, parseLinks, usePlayback, useRadio, type Track } from '../store/radio'
@@ -69,9 +70,10 @@ function Row({ track, draggable }: { track: Track; draggable: boolean }) {
   )
 }
 
-export function Library() {
+export function Library({ expanded }: { expanded: boolean }) {
   const queue = useRadio(s => s.queue)
   const [tab, setTab] = useState(queue.length ? 'Queue' : 'Ambient')
+  const [listOpen, setListOpen] = useState(true)
   const [adding, setAdding] = useState(false)
   const [input, setInput] = useState('')
   const picker = useRef<HTMLInputElement>(null)
@@ -79,6 +81,11 @@ export function Library() {
   const rows = tab === 'Queue' ? queue : tab === 'Favorites' ? queue.filter(t => t.favorite)
     : ambient.map(a => queue.find(t => t.id === a.id) ?? a)
   const { tracks, errors } = useMemo(() => parseLinks(input.trim().replace(/\s+/g, '\n'), queue), [input, queue])
+  function addToQueue(items: Track[]) {
+    append(items)
+    setTab('Queue')
+    setListOpen(true)
+  }
   async function importFiles(files: File[]) {
     setSaving(true)
     const added: Track[] = []
@@ -90,18 +97,16 @@ export function Library() {
         added.push({ id: key, title: file.name, kind: 'file' })
       } catch { failed.push(file.name) }
     }
-    append(added)
+    if (added.length) addToQueue(added)
     usePlayback.setState({ warning: failed.length ? `Check available storage. Couldn't save: ${failed.join(', ')}` : '' })
     setSaving(false)
-    setTab('Queue')
   }
   if (adding) return <form className="grid gap-3" onSubmit={e => {
     e.preventDefault()
     if (!tracks.length) return
-    append(tracks)
+    addToQueue(tracks)
     setInput('')
     setAdding(false)
-    setTab('Queue')
   }}>
     <label className="text-sm">YouTube, audio or radio URL
       <input autoFocus type="text" inputMode="url" spellCheck={false} className="mt-2 block h-11 w-full text-sm"
@@ -126,17 +131,20 @@ export function Library() {
     </div>
   </form>
   return <>
-    <div className="flex justify-between border-b border-line text-sm">
+    <div className="flex items-center justify-between border-b border-line text-sm narrow:text-xs">
       {['Queue', 'Favorites', 'Ambient'].map(t => <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}
-        className="h-10 border-b-2 border-transparent px-2 text-quiet aria-pressed:border-accent aria-pressed:text-accent">
+        className="h-10 border-b-2 border-transparent px-2 text-quiet aria-pressed:border-accent aria-pressed:text-accent phone:px-1">
         {t}{t === 'Queue' && ` (${queue.length})`}
       </button>)}
+      <ListToggle list="music" open={listOpen} onToggle={() => setListOpen(!listOpen)} />
     </div>
-    {rows.length ? <Reorder.Group key={tab} axis="y" values={rows} layoutScroll
-      onReorder={queue => useRadio.setState({ queue })} className="my-3 max-h-40 space-y-1 overflow-auto">
-      {rows.map(t => <Row key={t.id} track={t} draggable={tab === 'Queue'}/>)}
-    </Reorder.Group> : <p className="my-5 text-center">{tab === 'Queue' ? 'Add music or choose an ambient sound.' : 'Tap a heart to save a favorite.'}</p>}
-    <div className="grid grid-cols-2 gap-2">
+    <ListContent list="music" open={listOpen}>
+      {rows.length ? <Reorder.Group key={tab} axis="y" values={rows} layoutScroll
+        onReorder={queue => useRadio.setState({ queue })} className={`mt-3 space-y-1 ${expanded ? '' : 'max-h-40 overflow-auto'}`}>
+        {rows.map(t => <Row key={t.id} track={t} draggable={tab === 'Queue'}/>)}
+      </Reorder.Group> : <p className="mt-5 mb-2 text-center">{tab === 'Queue' ? 'Add music or choose an ambient sound.' : 'Tap a heart to save a favorite.'}</p>}
+    </ListContent>
+    <div className="mt-3 grid grid-cols-2 gap-2">
       <button className={secondaryButton} onClick={() => setAdding(true)}><Link size={15}/>Add links</button>
       <button className={secondaryButton} disabled={saving} onClick={() => picker.current?.click()}>
         <FileMusic size={16}/>{saving ? 'Saving…' : 'Local files'}

@@ -1,6 +1,7 @@
 import { natural } from '@/lib/values'
+import { defaultPresets, presetIds, type ColorPresetId } from '../colors'
 
-export const planets = ['earth', 'moon', 'mars', 'jupiter', 'saturn', 'nebula', 'crescent', 'butterfly'] as const
+export const planets = ['earth', 'moon', 'mars', 'jupiter', 'saturn', 'nebula', 'crescent', 'butterfly', 'whirlpool'] as const
 export type PlanetId = (typeof planets)[number]
 
 export interface TravelPlan {
@@ -12,6 +13,7 @@ export interface TravelPlan {
 export interface JourneyState extends TravelPlan {
   currentPlanet: PlanetId
   journeyStartedAtSession: number
+  colorOverrides: Partial<Record<PlanetId, ColorPresetId>>
 }
 
 function restorePlanet(id: PlanetId | 'black-hole') {
@@ -32,8 +34,14 @@ export function restoreJourney(data: Partial<JourneyState> | undefined, total: n
   const sessionsPerTravel = interval && Number.isInteger(interval) && interval >= 1 && interval <= 12
     ? interval : 2
   const autoJourney = data?.autoJourney === true && !!route
+  const colorOverrides: JourneyState['colorOverrides'] = {}
+  for (const id of planets) {
+    const preset = data?.colorOverrides?.[id]
+    if (preset && presetIds.includes(preset) && preset !== defaultPresets[id]) colorOverrides[id] = preset
+  }
   return {
     currentPlanet: planets.includes(current) ? current : 'earth',
+    colorOverrides,
     autoJourney,
     route: route ?? [...planets],
     sessionsPerTravel,

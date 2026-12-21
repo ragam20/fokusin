@@ -5,6 +5,7 @@ import { control, useStore } from '@/app/store'
 import type { useTimer } from '@/features/timer/hooks/use-timer'
 import { modes } from '@/features/timer/utils/engine'
 import { Reactor } from '@/features/visualization/components/reactor'
+import { DigitalTimer } from './digital-timer'
 import { LaunchSmoke, type LaunchAction } from './launch-smoke'
 import './timer-controls.css'
 
@@ -13,7 +14,7 @@ const icons = { focus: Crosshair, shortBreak: Coffee, longBreak: Moon }
 
 const auxControl = `size-[54px] rounded-full border border-[#bad8ff63] bg-[linear-gradient(145deg,#1c324cc9,#030c1bde)]
   shadow-[inset_0_1px_#ffffff14,0_6px_18px_#0005] backdrop-blur-[14px] hover:border-accent hover:text-accent
-  hover:[background:#09182deb] phone:size-[46px]`
+  hover:[background:#09182deb] phone:size-[46px] group-data-[timer-view=compact]/app:size-[46px]`
 
 type Props = ReturnType<typeof useTimer> & { reduced: boolean }
 
@@ -24,14 +25,13 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
   const flash = useRef<HTMLSpanElement>(null)
   const [burst, setBurst] = useState<{ id: number; action: LaunchAction } | null>(null)
   const action = running ? 'Pause' : status === 'paused' ? 'Resume' : 'Start'
+  const { timerView } = settings
+  const compact = timerView === 'compact'
+  const digital = timerView === 'timerOnly' || timerView === 'flip'
   const active = tasks.find((t) => t.id === activeId)
   const state = running ? (mode === 'focus' ? 'Focusing' : 'Resting') : status === 'paused' ? 'Paused' : 'Ready'
   return (
-    <section className="
-      relative flex flex-col items-center [--dial:clamp(338px,min(43vw,56svh),570px)]
-      stacked:w-full stacked:[--dial:min(88vw,490px)]
-      stacked:group-data-[video=true]/dashboard:[--dial:clamp(220px,min(72vw,39svh),380px)]
-    " aria-label="Focus timer">
+    <section className="relative flex flex-col items-center stacked:w-full" aria-label="Focus timer">
       <div className="
         flex w-full max-w-[434px] rounded-[30px] border border-line bg-[#07101fcf] p-[5px]
         shadow-[inset_0_1px_#ffffff06,0_6px_24px_#0002] stacked:w-[94%]
@@ -54,24 +54,33 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
           )
         })}
       </div>
-      <div className="
-        relative my-[clamp(16px,3svh,32px)] grid size-(--dial) place-items-center
-        [container-type:inline-size] stacked:my-6 stacked:group-data-[video=true]/dashboard:my-3
-      ">
-        <Reactor {...{ mode, status, progress, pulse, reduced }} enabled={settings.three} />
+      <div className="relative mt-(--dial-gap) mb-[var(--dial-bottom,var(--dial-gap))] grid h-(--dial) w-[var(--dial-width,var(--dial))]
+        place-items-center transition-[width,height,margin] duration-350 ease-in-out [container-type:inline-size]">
+        {compact && <div className="compact-glass" aria-hidden="true" />}
+        {!digital && <Reactor {...{ mode, status, progress, pulse, reduced, compact }} enabled={settings.three} />}
         <div className="pointer-events-none relative grid justify-items-center gap-[4cqw]">
           <motion.div className="
             flex items-center gap-[9px] font-heading text-[clamp(13px,3.6cqw,17px)] font-[550]
-            tracking-[.04em] text-accent
+            tracking-[.04em] text-accent [text-shadow:0_1px_5px_#020817,0_0_12px_#020817]
           " key={state} initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
             <i className="size-[7px] rounded-full bg-current shadow-[0_0_10px_currentColor]" />{state}
           </motion.div>
-          <div className="
-            pr-[.085em] font-mono text-[20.5cqw] leading-none font-medium tracking-[-.085em] text-[#f3faff]
-            [text-shadow:0_0_28px_color-mix(in_srgb,var(--accent)_30%,transparent)]
-          " role="timer">{display}</div>
+          <motion.div key={timerView} role="timer"
+            initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: reduced ? 0 : 0.35 }}>
+            {digital ? (
+              <>
+                <span className="sr-only">{display}</span>
+                <DigitalTimer display={display} progress={progress} flip={timerView === 'flip'} reduced={reduced} />
+              </>
+            ) : (
+              <div className="
+                pr-[.085em] font-mono text-[20.5cqw] leading-none font-medium tracking-[-.085em] text-[#f3faff]
+                [text-shadow:0_0_28px_color-mix(in_srgb,var(--accent)_30%,transparent)]
+              ">{display}</div>
+            )}
+          </motion.div>
           <div
-            className="flex h-[4.5cqw] items-center gap-[min(2cqw,10px)]"
+            className="flex h-[4.5cqw] items-center gap-[min(2cqw,10px)] group-data-[timer-view=compact]/app:gap-[1.5cqw]"
             role="img"
             aria-label={`${count} of ${settings.interval} focus sessions completed this cycle`}
           >
@@ -82,6 +91,7 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
                 data-filled={i < count}
                 className="
                   aspect-square h-[clamp(7px,2.1cqw,11px)] rounded-full border border-[#647d9b] bg-[#192c43]
+                  group-data-[timer-view=compact]/app:h-[clamp(6px,2.7cqw,8px)]
                   transition-colors duration-300 data-[filled=true]:bg-accent data-[lit=true]:border-accent
                   data-[lit=true]:shadow-[0_0_10px_color-mix(in_srgb,var(--accent)_50%,transparent)]
                 "
@@ -100,7 +110,8 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
           <span className="truncate">{active.title}</span>
         </motion.div>
       )}
-      <div className="flex items-center gap-5 phone:gap-[13px]">
+      <div className="timer-controls flex items-center gap-5 transition-[gap] duration-350 ease-in-out
+        phone:gap-[13px] group-data-[timer-view=compact]/app:gap-[13px]">
         <button className={auxControl} aria-label="Reset timer" title="Reset timer" onClick={() => control('reset')}>
           <RotateCcw size={21} />
         </button>
@@ -108,6 +119,7 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
           className="
             launch relative isolate h-[62px] w-[212px] rounded-[18px] bg-transparent hover:bg-transparent
             phone:h-[54px] phone:w-[164px]
+            group-data-[timer-view=compact]/app:h-[46px] group-data-[timer-view=compact]/app:w-[150px]
           "
           aria-label={action}
           whileTap={reduced ? undefined : { scale: 0.96 }}
@@ -130,6 +142,7 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
             <AnimatePresence initial={false}>
               <motion.span className="
                 absolute inset-0 flex items-center justify-center gap-2.5 font-heading text-[19px] font-bold
+                group-data-[timer-view=compact]/app:gap-1.5 group-data-[timer-view=compact]/app:text-[15px]
                 tracking-[.08em] uppercase phone:gap-[7px] phone:text-[16px] [&_svg]:w-[19px]
                 [&_svg]:fill-current phone:[&_svg]:w-4
               " key={action}

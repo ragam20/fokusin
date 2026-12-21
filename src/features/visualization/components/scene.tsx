@@ -2,6 +2,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { Sparkles } from '@react-three/drei'
 import { useEffect, useMemo, useRef } from 'react'
 import { AdditiveBlending, Color, Group, MathUtils, MeshBasicMaterial } from 'three'
+import { selectAccent, useStore } from '@/app/store'
 import type { Props } from './reactor'
 
 type SceneProps = Props & { visible: boolean; fail: () => void }
@@ -15,10 +16,11 @@ function Orbit({ status, mode, fail, progress }: SceneProps) {
   const canvas = useThree((s) => s.gl.domElement)
   const height = useThree((s) => s.viewport.height)
   const particles = height < 400 ? 65 : 140
+  const accent = useStore(selectAccent)
   const light = useMemo(() => new MeshBasicMaterial({
-    color: '#53eaff', blending: AdditiveBlending, transparent: true, depthWrite: false,
+    color: accent, blending: AdditiveBlending, transparent: true, depthWrite: false,
   }), [])
-  const target = useMemo(() => new Color(mode === 'focus' ? '#53eaff' : '#c2a4ff'), [mode])
+  const target = useMemo(() => new Color(accent), [accent])
   useEffect(() => {
     canvas.addEventListener('webglcontextlost', fail)
     return () => {
@@ -38,7 +40,7 @@ function Orbit({ status, mode, fail, progress }: SceneProps) {
     const rotation = tilt.current.rotation
     rotation.x = MathUtils.damp(rotation.x, -pointer.y * 0.15, 4, dt)
     rotation.y = MathUtils.damp(rotation.y, pointer.x * 0.15, 4, dt)
-    light.color.lerp(target, 1 - Math.exp(-4 * dt))
+    light.color.lerp(target, 1 - Math.exp(-8 * dt))
     light.opacity = 0.38 + speed.current * 0.38 + (1 - progress) * 0.2
   })
 

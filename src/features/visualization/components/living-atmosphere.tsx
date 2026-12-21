@@ -3,9 +3,13 @@ import { animate } from 'motion/react'
 import type { TimerState } from '@/features/timer/utils/engine'
 import './living-atmosphere.css'
 
-type Props = Pick<TimerState, 'mode' | 'status'> & { pulse: number; reduced: boolean }
+type Props = Pick<TimerState, 'mode' | 'status'> & {
+  pulse: number
+  reduced: boolean
+  whirlpool?: { image: string; mobile: string }
+}
 
-export function LivingAtmosphere({ mode, status, pulse, reduced }: Props) {
+export function LivingAtmosphere({ mode, status, pulse, reduced, whirlpool }: Props) {
   const layer = useRef<HTMLDivElement>(null)
   const wave = useRef<HTMLDivElement>(null)
   const previousPulse = useRef(pulse)
@@ -42,6 +46,25 @@ export function LivingAtmosphere({ mode, status, pulse, reduced }: Props) {
       stop()
     }
   }, [pulse, reduced])
+
+  if (whirlpool) return (
+    <div className="whirlpool-sky" ref={layer}>
+      <picture>
+        <source media="(max-width: 900px)" srcSet={whirlpool.mobile} />
+        <img src={whirlpool.image} className="w-full" alt="" />
+      </picture>
+      {!reduced && (
+        <div className="whirlpool-lights absolute inset-0 mix-blend-screen">
+          <div className="whirlpool-disk"><span /></div>
+          <i className="left-[11.2%] top-[57%] stacked:left-[12.9%] stacked:top-[74.1%]" />
+          <i className="left-[17.4%] top-[56.2%] stacked:left-[26%] stacked:top-[72.9%]" />
+          <i className="left-[68.7%] top-[45.2%] stacked:left-[70.9%] stacked:top-[70.2%]" />
+          <i className="left-[23.1%] top-[24.6%] stacked:left-[19.9%] stacked:top-[62.9%]" />
+          <i className="left-[60.1%] top-[75.9%] stacked:left-[86.5%] stacked:top-[76.1%]" />
+        </div>
+      )}
+    </div>
+  )
 
   return (
     <div className="atmosphere mix-blend-screen" ref={layer}>

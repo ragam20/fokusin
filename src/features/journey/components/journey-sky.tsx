@@ -71,13 +71,14 @@ export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean
   }, [arrival, error])
 
   const flying = arrival === shown && !reduced && !error
+  const whirlpool = shown === 'whirlpool' ? destinations[shown] : undefined
   return (
     <>
       <div className="
         pointer-events-none fixed inset-0 -z-10 overflow-clip bg-base transition-opacity duration-700
         [--planet-width:100%] [--planet-height:106%] [--planet-anchor:0%]
         group-data-[status=paused]/app:opacity-[.68] stacked:absolute
-        stacked:h-[min(970px,calc(88vw+434px))] stacked:[--planet-width:max(100%,960px)]
+        stacked:h-[calc(min(970px,88vw+434px)+var(--video-offset,0px))] stacked:[--planet-width:max(100%,960px)]
         stacked:[--planet-height:100%] stacked:[--planet-anchor:17%]
         stacked:[mask-image:linear-gradient(black_84%,transparent)]
       " aria-hidden="true">
@@ -86,7 +87,7 @@ export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean
             key={shown}
             className="planet-scene absolute inset-0 isolate bg-no-repeat transition-[filter] duration-[1.8s] ease-[ease]"
             data-planet={shown}
-            style={{ backgroundImage: `url("${background(shown)}")` }}
+            style={whirlpool ? undefined : { backgroundImage: `url("${background(shown)}")` }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: { delay: flying ? 0.45 : 0, duration: flying ? 0.85 : 0.2 } }}
             exit={{ opacity: 0, transition: { delay: reduced ? 0 : 0.8, duration: 0.25 } }}
@@ -95,7 +96,7 @@ export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean
               three && !reduced && <Suspense fallback={null}>
                 <Nebula variant={shown} mode={mode} status={status} pulse={pulse} />
               </Suspense>
-            ) : <LivingAtmosphere {...{ mode, status, pulse, reduced }} />}
+            ) : <LivingAtmosphere {...{ mode, status, pulse, reduced, whirlpool }} />}
           </motion.div>
         </AnimatePresence>
         {!reduced && <ShootingStars mode={mode} status={status} pulse={pulse} />}

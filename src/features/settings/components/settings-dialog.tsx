@@ -1,4 +1,4 @@
-import { primaryButton, secondaryButton } from '@/components/ui/styles'
+import { headerButton, primaryButton, secondaryButton } from '@/components/ui/styles'
 import { Settings } from 'lucide-react'
 import { useState } from 'react'
 import { configure, useStore } from '@/app/store'
@@ -73,7 +73,7 @@ export function SettingsDialog() {
   const settings = useStore((s) => s.settings)
   return (
     <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger className={`${secondaryButton} phone:w-[42px] phone:px-0 [&_span]:phone:hidden`} aria-label="Settings">
+      <DialogTrigger className={headerButton} aria-label="Settings">
         <Settings size={18} />
         <span>Settings</span>
       </DialogTrigger>

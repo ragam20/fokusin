@@ -1,6 +1,7 @@
 import {
   advanceJourney, applyTravelPlan, restoreJourney, type JourneyState, type PlanetId, type TravelPlan,
 } from '@/features/journey/store/model'
+import { colorPresets, defaultPresets, type ColorPresetId } from '@/features/journey/colors'
 import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { restoreMission, updateMission, type DailyMission } from '@/features/daily-mission/store/model'
@@ -126,6 +127,8 @@ export function control(action: Action) {
 }
 export const task = (action: TaskAction, key?: string, title?: string) =>
   commit((s) => edit(s, action, key, title))
+export const setTimerView = (timerView: Settings['timerView']) =>
+  commit(({ settings }) => ({ settings: { ...settings, timerView } }))
 export const configure = (input: Settings) =>
   commit(({ timer }, now) => {
     const settings = restoreSettings(input)
@@ -137,6 +140,19 @@ export const configure = (input: Settings) =>
           ? transition(current, 'reset', settings, now)
           : current,
     }
+  })
+
+export function selectPalette({ journey: { currentPlanet, colorOverrides } }: State) {
+  return colorPresets[colorOverrides[currentPlanet] ?? defaultPresets[currentPlanet]]
+}
+export const selectAccent = (state: State) => selectPalette(state)[state.timer.mode]
+
+export const setJourneyColor = (id: PlanetId, preset: ColorPresetId) =>
+  commit(({ journey }) => {
+    const colorOverrides = { ...journey.colorOverrides }
+    if (preset === defaultPresets[id]) delete colorOverrides[id]
+    else colorOverrides[id] = preset
+    return { journey: { ...journey, colorOverrides } }
   })
 
 export const travelTo = (currentPlanet: PlanetId) =>

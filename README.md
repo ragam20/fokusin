@@ -31,7 +31,9 @@ YouTube videos stay visible when you switch between **Tasks** and **Music**. Swi
 
 ## Space Journey
 
-Choose Earth, the Moon, Mars, Jupiter, Saturn, Nebula (Cosmic Bloom), Crescent Nebula (NGC 6888), or Butterfly Nebula (NGC 6302) from the planet menu in the header. To try **Auto Journey**, set your route to Earth → Mars → Saturn with two sessions per stop. Finish four focus sessions to reach Saturn.
+Choose Earth, the Moon, Mars, Jupiter, Saturn, Nebula (Cosmic Bloom), Crescent Nebula (NGC 6888), Butterfly Nebula (NGC 6302), or Whirlpool Galaxy (M51) from the planet menu in the header. To try **Auto Journey**, set your route to Earth → Mars → Saturn with two sessions per stop. Finish four focus sessions to reach Saturn.
+
+In **Whirlpool Galaxy**, a soft glow follows a spiral arm while pink star clusters brighten and fade. The desktop, mobile, and gallery images are AI-generated interpretations of [this M51 reference image](https://npr.brightspotcdn.com/dims4/default/e8f40ff/2147483647/strip/true/crop/2382x1650+0+0/resize/1760x1220!/format/webp/quality/90/?url=https%3A%2F%2Fnpr-brightspot.s3.amazonaws.com%2Fc7%2Fbb%2Facea0d8549258894fa49cb18ab1b%2Fscreenshot-2023-10-27-at-4-56-23-pm.png). To add Whirlpool to a saved route, open **Auto Journey**, choose **Add Whirlpool**, and save your changes.
 
 The reactor rings follow the countdown and change color during breaks. Watch for satellites, starfighters, and meteor showers, or turn on **Reduce motion** for a quieter view. A lightweight timer display takes over when WebGL is unavailable.
 

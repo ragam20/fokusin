@@ -1,6 +1,6 @@
 import { natural } from '@/lib/values'
 
-export const planets = ['earth', 'moon', 'mars', 'jupiter', 'saturn', 'nebula', 'crescent', 'butterfly'] as const
+export const planets = ['earth', 'moon', 'mars', 'jupiter', 'saturn', 'nebula', 'crescent', 'butterfly', 'whirlpool'] as const
 export type PlanetId = (typeof planets)[number]
 
 export interface TravelPlan {

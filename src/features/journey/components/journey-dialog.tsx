@@ -83,6 +83,7 @@ export function JourneyDialog() {
                     group-data-[destination=moon]:object-[left_52%] group-data-[destination=mars]:h-[86%]
                     group-data-[destination=mars]:object-left-bottom
                     group-data-[destination=mars]:[mask-image:linear-gradient(black_78%,transparent)]
+                    group-data-[destination=whirlpool]:object-[center_44%]
                     small-screen:group-data-[destination=mars]:h-[81%]
                   " src={item.thumb} alt="" />
                   <span className="text-left text-[12px] leading-[1.5] text-[#d1deea] small-screen:text-[11px]">

@@ -71,6 +71,7 @@ export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean
   }, [arrival, error])
 
   const flying = arrival === shown && !reduced && !error
+  const whirlpool = shown === 'whirlpool' ? destinations[shown] : undefined
   return (
     <>
       <div className="
@@ -86,7 +87,7 @@ export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean
             key={shown}
             className="planet-scene absolute inset-0 isolate bg-no-repeat transition-[filter] duration-[1.8s] ease-[ease]"
             data-planet={shown}
-            style={{ backgroundImage: `url("${background(shown)}")` }}
+            style={whirlpool ? undefined : { backgroundImage: `url("${background(shown)}")` }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1, transition: { delay: flying ? 0.45 : 0, duration: flying ? 0.85 : 0.2 } }}
             exit={{ opacity: 0, transition: { delay: reduced ? 0 : 0.8, duration: 0.25 } }}
@@ -95,7 +96,7 @@ export function JourneySky({ pulse, reduced }: { pulse: number; reduced: boolean
               three && !reduced && <Suspense fallback={null}>
                 <Nebula variant={shown} mode={mode} status={status} pulse={pulse} />
               </Suspense>
-            ) : <LivingAtmosphere {...{ mode, status, pulse, reduced }} />}
+            ) : <LivingAtmosphere {...{ mode, status, pulse, reduced, whirlpool }} />}
           </motion.div>
         </AnimatePresence>
         {!reduced && <ShootingStars mode={mode} status={status} pulse={pulse} />}

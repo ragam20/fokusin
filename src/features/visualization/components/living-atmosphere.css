@@ -140,3 +140,74 @@
   .aurora-veil, .rim-reflection { display: none; }
   .solar-rays { inset: 12%; }
 }
+
+/* Keep the lights in the photo's coordinate space as the viewport crops it. */
+.whirlpool-sky {
+  position: absolute;
+  width: min(107%, 170svh);
+  left: min(11%, 18svh);
+  top: 63%;
+  translate: -18% -63.4%;
+  transform-origin: 18% 63.4%;
+  rotate: -17deg;
+  mask-image: linear-gradient(transparent, black 9% 94%, transparent),
+    linear-gradient(to right, black 90%, transparent);
+  mask-composite: intersect;
+}
+.whirlpool-lights::before, .whirlpool-lights::after, .whirlpool-lights i {
+  content: '';
+  position: absolute;
+  aspect-ratio: 1;
+}
+.whirlpool-lights::before {
+  left: 18%;
+  top: 63.4%;
+  translate: -50% -50%;
+  width: 14%;
+  background: radial-gradient(#fff3be96, #ff9f523d 30%, transparent 68%);
+  animation: orbital-breath 8s ease-in-out infinite;
+}
+.whirlpool-lights::after {
+  width: 10%;
+  background: radial-gradient(#d6edff66, #79bfff38 33%, transparent 70%);
+  offset-path: shape(from 18% 63.4%,
+    curve to 11% 64% with 19% 72% / 13% 73%,
+    curve to 23.4% 41% with 8% 50% / 18% 47%,
+    curve to 31% 70% with 28% 39% / 32% 57%,
+    curve to 12% 97% with 29% 87% / 18% 95%);
+  animation: spiral-light 22s linear infinite;
+}
+@supports not (offset-path: shape(from 0% 0%, line to 100% 100%)) {
+  .whirlpool-lights::after { content: none; }
+}
+@keyframes spiral-light {
+  from { offset-distance: 0%; opacity: 0; }
+  12%, 83% { opacity: .86; }
+  to { offset-distance: 100%; opacity: 0; }
+}
+.whirlpool-lights i {
+  translate: -50% -50%;
+  width: 5%;
+  background: radial-gradient(#ffd4cdba, #ff496c75 19%, transparent 66%);
+  animation: solar-bloom 6s ease-in-out infinite;
+}
+.whirlpool-lights i:nth-child(2) { animation-duration: 8s; animation-delay: -4s; }
+.whirlpool-lights i:nth-child(3) { animation-duration: 5s; animation-delay: -1s; }
+@media (max-width: 900px) {
+  .whirlpool-sky {
+    width: 104%;
+    left: 0;
+    top: 68%;
+    translate: 0 -66.4%;
+    rotate: none;
+  }
+  .whirlpool-lights::before { left: 22.9%; top: 66.4%; width: 32%; }
+  .whirlpool-lights::after {
+    width: 22%;
+    offset-path: shape(from 22.9% 66.4%,
+      curve to 11% 61% with 22% 72% / 8% 69%,
+      curve to 52.4% 58.7% with 17% 52% / 36% 53%,
+      curve to 30% 82% with 63% 65% / 49% 76%);
+  }
+  .whirlpool-lights i { width: 11%; }
+}

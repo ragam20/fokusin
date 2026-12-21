@@ -48,3 +48,19 @@
   box-shadow: none;
   rotate: -28deg;
 }
+.world.whirlpool {
+  background: radial-gradient(circle, #fffde7 5%, #ffc78c 13%, #ec8aa74d 31%, transparent 64%),
+    radial-gradient(circle at 80% 17%, #ffedce 3%, transparent 14%), #13203d;
+  box-shadow: 0 0 7px #6aabff70;
+}
+.world.whirlpool::before, .world.whirlpool::after {
+  content: '';
+  position: absolute;
+  inset: 2px 5px 5px 1px;
+  border-radius: 50%;
+  border: 2px solid;
+  border-color: #99cdff #e591ae transparent #6e96db;
+  border-right-width: 1px;
+  transform-origin: 9.5px 8.5px;
+}
+.world.whirlpool::after { rotate: 180deg; }

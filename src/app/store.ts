@@ -6,7 +6,7 @@ import { create } from 'zustand'
 import { persist, createJSONStorage } from 'zustand/middleware'
 import { restoreMission, updateMission, type DailyMission } from '@/features/daily-mission/store/model'
 import { restoreSettings, settingsSlice, type Settings } from '@/features/settings/store/model'
-import { edit, taskSlice, type Tasks, type TaskAction } from '@/features/tasks/store/model'
+import { edit, reorder, taskSlice, type Tasks, type TaskAction } from '@/features/tasks/store/model'
 import { notifyCompletion } from '@/features/timer/utils/desktop-notifications'
 import { transition, timerSlice, type TimerState, type Action } from '@/features/timer/utils/engine'
 
@@ -127,6 +127,8 @@ export function control(action: Action) {
 }
 export const task = (action: TaskAction, key?: string, title?: string) =>
   commit((s) => edit(s, action, key, title))
+export const reorderTasks = (completed: boolean, orderedIds: string[]) =>
+  commit(({ tasks }) => ({ tasks: reorder(tasks, completed, orderedIds) }))
 export const setTimerView = (timerView: Settings['timerView']) =>
   commit(({ settings }) => ({ settings: { ...settings, timerView } }))
 export const configure = (input: Settings) =>

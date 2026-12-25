@@ -1,10 +1,13 @@
 import { ListContent, ListToggle } from '@/components/ui/collapsible-list'
 import { iconButton } from '@/components/ui/styles'
-import { useRef, useState } from 'react'
+import { useRef, useState, type ReactNode } from 'react'
 import { DropdownMenu as Menu } from 'radix-ui'
-import { ArrowRight, Check, ChevronDown, CircleCheck, Ellipsis, ListChecks, Pencil, Plus, RotateCcw, Timer, Trash2, X } from 'lucide-react'
-import { AnimatePresence, motion, useIsPresent, usePresenceData } from 'motion/react'
-import { useStore, task } from '@/app/store'
+import {
+  ArrowDown, ArrowRight, ArrowUp, Check, ChevronDown, Circle, CircleCheck, Ellipsis, GripVertical,
+  ListChecks, Pencil, Plus, RotateCcw, Timer, Trash2, X,
+} from 'lucide-react'
+import { AnimatePresence, motion, Reorder, useDragControls, useIsPresent, usePresenceData } from 'motion/react'
+import { reorderTasks, useStore, task } from '@/app/store'
 import type { Task } from '../store/model'
 import { EmptyOrbit } from './empty-orbit'
 
@@ -15,7 +18,7 @@ const addButtonStyle = `flex-none rounded-[9px] text-accent bg-[color-mix(in_srg
   border-accent/32 size-9 hover:text-[#041322] hover:bg-accent stacked:w-10 tiny:w-[34px]`
 
 const menuItem = `flex h-10 cursor-pointer items-center gap-2.5 rounded-lg px-3 text-[14px] last:text-[#ff99a8]
-  data-highlighted:bg-[#bce2ff1a] data-highlighted:outline-none stacked:h-11`
+  data-highlighted:bg-[#bce2ff1a] data-highlighted:outline-none data-disabled:cursor-default data-disabled:opacity-50 stacked:h-11`
 
 function TaskCheck({ item }: { item: Task }) {
   // Keep the check visible as the row fades into the collapsed Completed group.
@@ -40,17 +43,116 @@ function TaskCheck({ item }: { item: Task }) {
   )
 }
 
+interface TaskRowProps {
+  item: Task
+  ids: string[]
+  index: number
+  editor: ReactNode
+  onEdit: () => void
+}
+
+function TaskRow({ item: t, ids, index, editor, onEdit }: TaskRowProps) {
+  const selected = useStore((s) => s.activeId === t.id)
+  const controls = useDragControls()
+
+  function move(by: number) {
+    const order = ids.slice()
+    order.splice(index, 1)
+    order.splice(index + by, 0, t.id)
+    void reorderTasks(t.completed, order)
+  }
+
+  return (
+    <Reorder.Item
+      value={t.id}
+      dragControls={controls}
+      dragListener={false}
+      whileDrag={{ backgroundColor: '#10233d', boxShadow: '0 8px 24px #0006' }}
+      layout="position"
+      layoutId={t.id}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ layout: { duration: 0.3, ease: 'easeOut' } }}
+      className={`relative block pb-2.5 [overflow-wrap:anywhere] ${selected ? selectedRow : 'pt-2.5'}`}
+      data-active={selected}
+    >
+      {selected && <div className="
+        mb-[5px] ml-[13px] flex items-center gap-[9px] font-mono text-[11px] font-semibold
+        tracking-[.11em] text-accent uppercase
+      "><i className="size-[7px] rounded-full bg-current shadow-[0_0_8px_currentColor]" /> Active task</div>}
+      {editor ?? (
+        <div className="flex items-center gap-1">
+          <span aria-hidden="true" title="Drag to reorder"
+            className="grid h-11 w-6 shrink-0 cursor-grab touch-none select-none place-items-center text-quiet hover:text-accent active:cursor-grabbing stacked:w-8"
+            onPointerDown={(e) => controls.start(e)}>
+            <GripVertical size={16} />
+          </span>
+          <TaskCheck item={t} />
+          <div className="grow min-w-0">
+            {t.completed ? (
+              <s className="text-quiet">{t.title}</s>
+            ) : (
+              <button className="
+                block w-full rounded py-1 text-left font-medium hover:bg-transparent hover:text-accent
+                aria-pressed:line-clamp-2 aria-pressed:text-[16px] aria-pressed:font-semibold
+                stacked:aria-pressed:line-clamp-none
+              " title={t.title} aria-pressed={selected}
+                onClick={() => task('select', t.id)}>
+                {t.title}
+              </button>
+            )}
+            <small className="my-0.5">
+              <Timer size={14} />
+              {t.completedPomodoros} session{t.completedPomodoros === 1 ? '' : 's'}
+            </small>
+          </div>
+          <Menu.Root modal={false}>
+            <Menu.Trigger className={`${iconButton} data-[state=open]:bg-[#ffffff12] data-[state=open]:text-accent [&_svg]:w-5!`} aria-label={'Actions for ' + t.title}>
+              <Ellipsis />
+            </Menu.Trigger>
+            <Menu.Portal>
+              <Menu.Content className="
+                z-[45] min-w-[142px] origin-(--radix-dropdown-menu-content-transform-origin)
+                animate-[task-pop_.16s_ease-out] rounded-[13px] border border-[#345171] bg-[#0c1a2f]
+                p-[5px] shadow-[0_12px_30px_#0007] [&_svg]:w-4
+              " align="end" sideOffset={4} collisionPadding={8}>
+                <Menu.Item className={menuItem} onSelect={onEdit}><Pencil /> Edit</Menu.Item>
+                <Menu.Item className={menuItem} disabled={index === 0} onSelect={() => move(-1)}>
+                  <ArrowUp /> Move up
+                </Menu.Item>
+                <Menu.Item className={menuItem} disabled={index === ids.length - 1} onSelect={() => move(1)}>
+                  <ArrowDown /> Move down
+                </Menu.Item>
+                <Menu.Item className={menuItem}
+                  disabled={t.completedPomodoros === 0} onSelect={() => task('resetSessions', t.id)}>
+                  <RotateCcw /> Reset sessions
+                </Menu.Item>
+                <Menu.Item className={menuItem} onSelect={() => task('delete', t.id)}><Trash2 /> Delete</Menu.Item>
+              </Menu.Content>
+            </Menu.Portal>
+          </Menu.Root>
+        </div>
+      )}
+    </Reorder.Item>
+  )
+}
+
 export function TaskPanel() {
   const tasks = useStore((s) => s.tasks)
-  const activeId = useStore((s) => s.activeId)
   const [editing, setEditing] = useState<string | null>(null)
   const [listOpen, setListOpen] = useState(true)
+  const [todoOpen, setTodoOpen] = useState(true)
   const [completedOpen, setCompletedOpen] = useState(false)
   const addButton = useRef<HTMLButtonElement>(null)
   const pending = tasks.filter((t) => !t.completed)
   const completed = tasks.filter((t) => t.completed)
-  const active = pending.find((t) => t.id === activeId)
   const empty = tasks.length === 0
+
+  function openTodo() {
+    setListOpen(true)
+    setTodoOpen(true)
+  }
 
   function closeEditor() {
     setEditing(null)
@@ -76,7 +178,7 @@ export function TaskPanel() {
           e.preventDefault()
           const title = String(new FormData(e.currentTarget).get('title')).trim()
           if (!title) return
-          if (!t) setListOpen(true)
+          if (!t) openTodo()
           void task('save', t?.id, title)
           closeEditor()
         }}
@@ -103,67 +205,39 @@ export function TaskPanel() {
     )
   }
 
-  function row(t: Task) {
-    const selected = t.id === activeId
+  function group(name: 'Todo' | 'Completed', open: boolean, onToggle: () => void) {
+    const done = name === 'Completed'
+    const items = done ? completed : pending
+    const ids = items.map((t) => t.id)
+    const listId = done ? 'completed-tasks' : 'todo-tasks'
     return (
-      <motion.li
-        layout="position"
-        layoutId={t.id}
-        key={t.id}
-        initial={{ opacity: 0, y: -5 }}
-        animate={{ opacity: 1, y: 0 }}
-        exit={{ opacity: 0 }}
-        transition={{ layout: { duration: 0.3, ease: 'easeOut' } }}
-        className={`block pb-2.5 [overflow-wrap:anywhere] ${selected ? selectedRow : 'pt-2.5'}`}
-        data-active={selected}
-      >
-        {selected && <div className="
-          mb-[5px] ml-[13px] flex items-center gap-[9px] font-mono text-[11px] font-semibold
-          tracking-[.11em] text-accent uppercase
-        "><i className="size-[7px] rounded-full bg-current shadow-[0_0_8px_currentColor]" /> Active task</div>}
-        {editing === t.id ? form(t) : (
-          <div className="flex items-center gap-1">
-            <TaskCheck item={t} />
-            <div className="grow min-w-0">
-              {t.completed ? (
-                <s className="text-quiet">{t.title}</s>
-              ) : (
-                <button className="
-                  block w-full rounded py-1 text-left font-medium hover:bg-transparent hover:text-accent
-                  aria-pressed:line-clamp-2 aria-pressed:text-[16px] aria-pressed:font-semibold
-                  stacked:aria-pressed:line-clamp-none
-                " title={t.title} aria-pressed={selected}
-                  onClick={() => task('select', t.id)}>
-                  {t.title}
-                </button>
-              )}
-              <small className="my-0.5">
-                <Timer size={14} />
-                {t.completedPomodoros} session{t.completedPomodoros === 1 ? '' : 's'}
-              </small>
-            </div>
-            <Menu.Root modal={false}>
-              <Menu.Trigger className={`${iconButton} data-[state=open]:bg-[#ffffff12] data-[state=open]:text-accent [&_svg]:w-5!`} aria-label={'Actions for ' + t.title}>
-                <Ellipsis />
-              </Menu.Trigger>
-              <Menu.Portal>
-                <Menu.Content className="
-                  z-[45] min-w-[142px] origin-(--radix-dropdown-menu-content-transform-origin)
-                  animate-[task-pop_.16s_ease-out] rounded-[13px] border border-[#345171] bg-[#0c1a2f]
-                  p-[5px] shadow-[0_12px_30px_#0007] [&_svg]:w-4
-                " align="end" sideOffset={4} collisionPadding={8}>
-                  <Menu.Item className={menuItem} onSelect={() => setEditing(t.id)}><Pencil /> Edit</Menu.Item>
-                  <Menu.Item className={`${menuItem} data-disabled:cursor-default data-disabled:opacity-50`}
-                    disabled={t.completedPomodoros === 0} onSelect={() => task('resetSessions', t.id)}>
-                    <RotateCcw /> Reset sessions
-                  </Menu.Item>
-                  <Menu.Item className={menuItem} onSelect={() => task('delete', t.id)}><Trash2 /> Delete</Menu.Item>
-                </Menu.Content>
-              </Menu.Portal>
-            </Menu.Root>
-          </div>
-        )}
-      </motion.li>
+      <div className={done ? 'border-t border-line' : 'pt-1'}>
+        <button type="button" aria-expanded={open} aria-controls={listId} onClick={onToggle} className="
+          h-11 w-full rounded-lg px-2 text-[14px] font-medium text-quiet
+          [&>svg:last-child]:ml-auto [&>svg:last-child]:transition-transform
+          aria-expanded:[&>svg:last-child]:rotate-180
+        ">
+          {done ? <CircleCheck size={17} className="text-success" /> : <Circle size={17} className="text-accent" />}
+          {name} ({items.length})
+          <ChevronDown size={17} />
+        </button>
+        <motion.div id={listId} initial={false} inert={!open} animate={{ height: open ? 'auto' : 0, opacity: open ? 1 : 0 }}
+          className="overflow-clip [overflow-clip-margin:5px]">
+          {!done && editing === 'new' && <div className="pb-2">{form()}</div>}
+          <Reorder.Group axis="y" aria-label={name} values={ids} onReorder={(order) => reorderTasks(done, order)}
+            className="
+              [&_li[data-active=false]+li[data-active=false]]:border-t
+              [&_li[data-active=false]+li[data-active=false]]:border-line
+            ">
+            <AnimatePresence initial={false} custom={completed}>
+              {items.map((t, index) => (
+                <TaskRow key={t.id} item={t} ids={ids} index={index}
+                  editor={editing === t.id ? form(t) : null} onEdit={() => setEditing(t.id)} />
+              ))}
+            </AnimatePresence>
+          </Reorder.Group>
+        </motion.div>
+      </div>
     )
   }
 
@@ -181,7 +255,7 @@ export function TaskPanel() {
           <div className="flex items-center gap-1">
             <button className={addButtonStyle} ref={addButton} aria-label="New task"
               onClick={() => {
-                setListOpen(true)
+                openTodo()
                 setEditing('new')
               }}>
               <Plus size={20} />
@@ -199,33 +273,8 @@ export function TaskPanel() {
         </div>
       ) : (
         <ListContent list="task" open={listOpen}>
-          {editing === 'new' && <div className="pt-3">{form()}</div>}
-          <motion.ul layoutScroll className="
-            -mx-1.5 mt-3 px-1.5 pb-1
-            [&_li[data-active=false]+li[data-active=false]]:border-t
-            [&_li[data-active=false]+li[data-active=false]]:border-line
-          ">
-            <AnimatePresence initial={false} custom={completed}>
-              {active && row(active)}
-              {pending.filter((t) => t !== active).map(row)}
-            </AnimatePresence>
-            {completed.length > 0 && (
-              <li className="border-t border-line">
-                <button className="
-                  h-11 w-full rounded-lg px-2 text-[14px] text-quiet [&>svg:first-child]:text-success
-                  [&>svg:last-child]:ml-auto [&>svg:last-child]:transition-transform
-                  aria-expanded:[&>svg:last-child]:rotate-180
-                " aria-expanded={completedOpen} onClick={() => setCompletedOpen(!completedOpen)}>
-                  <CircleCheck size={17} /> Completed ({completed.length}) <ChevronDown size={17} />
-                </button>
-                {completedOpen && (
-                  <ul>
-                    <AnimatePresence initial={false}>{completed.map(row)}</AnimatePresence>
-                  </ul>
-                )}
-              </li>
-            )}
-          </motion.ul>
+          {group('Todo', todoOpen, () => setTodoOpen(!todoOpen))}
+          {group('Completed', completedOpen, () => setCompletedOpen(!completedOpen))}
         </ListContent>
       )}
     </aside>

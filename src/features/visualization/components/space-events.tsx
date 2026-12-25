@@ -12,7 +12,6 @@ const gaps = {
 } as const
 
 const events = [
-  { kind: 'satellite', weight: 30, duration: [20, 35] },
   { kind: 'ship', weight: 25, duration: [8, 15] },
   { kind: 'shower', weight: 20, duration: [4, 8] },
   { kind: 'flare', weight: 12, duration: [8, 14] },
@@ -28,6 +27,10 @@ function between(min: number, max: number) {
   return min + Math.random() * (max - min)
 }
 
+function flightPath() {
+  return { top: between(10, 24), reverse: Math.random() < 0.5 }
+}
+
 function chooseEvent(planet: PlanetId, previous?: Kind): SkyEvent {
   const sun = planet === 'earth' || planet === 'mars'
   const choices = events.filter(({ kind }) =>
@@ -37,8 +40,7 @@ function chooseEvent(planet: PlanetId, previous?: Kind): SkyEvent {
   const mobile = window.matchMedia('(max-width: 600px)').matches
   const count = kind === 'shower' ? Math.floor(mobile ? between(3, 6) : between(5, 10)) : 0
   return {
-    kind, seconds: between(duration[0], duration[1]), top: between(10, 24),
-    reverse: Math.random() < 0.5,
+    kind, seconds: between(duration[0], duration[1]), ...flightPath(),
     meteors: Array.from({ length: count }, () => between(18, 100)),
   }
 }
@@ -67,36 +69,62 @@ function Starfighter({ seconds, top }: Pick<SkyEvent, 'seconds' | 'top'>) {
 
 export function SpaceEvents({ planet, mode, status, traveling }: Props) {
   const [event, setEvent] = useState<SkyEvent | null>(null)
+  const [satellite, setSatellite] = useState<ReturnType<typeof flightPath> | null>(null)
   const previous = useRef<Kind>(undefined)
   const cadence = status === 'running' ? mode : status
 
   useEffect(() => {
     let handle: number
-    function schedule() {
-      setEvent(null)
-      if (document.hidden || traveling || cadence === 'paused') return
-      const [min, max] = gaps[cadence]
-      handle = window.setTimeout(() => {
-        if (document.hidden) return
-        const next = chooseEvent(planet, previous.current)
-        previous.current = next.kind
-        setEvent(next)
-        handle = window.setTimeout(schedule, next.seconds * 1000)
-      }, between(min, max) * 1000)
+    let satelliteTimer: number
+    function stop() {
+      clearTimeout(handle)
+      clearInterval(satelliteTimer)
     }
     function restart() {
-      clearTimeout(handle)
+      stop()
+      setEvent(null)
+      setSatellite(null)
+      if (document.hidden || traveling || cadence === 'paused') return
+      satelliteTimer = window.setInterval(() => setSatellite(flightPath()), 15_000)
+
+      const [min, max] = gaps[cadence]
+      function schedule() {
+        handle = window.setTimeout(() => {
+          if (document.hidden) return
+          const next = chooseEvent(planet, previous.current)
+          previous.current = next.kind
+          setEvent(next)
+          handle = window.setTimeout(() => {
+            setEvent(null)
+            schedule()
+          }, next.seconds * 1000)
+        }, between(min, max) * 1000)
+      }
       schedule()
     }
-    schedule()
+    restart()
     document.addEventListener('visibilitychange', restart)
     return () => {
       document.removeEventListener('visibilitychange', restart)
-      clearTimeout(handle)
+      stop()
     }
   }, [cadence, planet, traveling])
 
-  if (traveling || !event) return null
+  if (traveling || status === 'paused') return null
+  return (
+    <>
+      {satellite && (
+        <div className="pointer-events-none absolute inset-0 overflow-clip" style={{ scale: satellite.reverse ? '-1 1' : '1' }}>
+          <div className="flyby flyby-satellite" style={{ animationDuration: '12s', top: satellite.top + '%' }}
+            onAnimationEnd={() => setSatellite(null)} />
+        </div>
+      )}
+      {event && <RandomEvent planet={planet} event={event} />}
+    </>
+  )
+}
+
+function RandomEvent({ planet, event }: { planet: PlanetId; event: SkyEvent }) {
   const { kind, seconds, top, reverse, meteors } = event
   const duration = { animationDuration: seconds + 's' }
   if (kind === 'flare' || kind === 'eclipse') {

@@ -33,11 +33,12 @@ Open **View** beside **Settings** and select a preview. The countdown keeps runn
 
 Start with **25 minutes of focus** and a **5-minute short break**. Every fourth focus session earns a **15-minute long break**. You can change these intervals in [Settings](#settings).
 
-- **Choose a task.** Type your first task and press Enter. Use **+** to add more. Select a title to make it active, then press **Start**. The active task appears first and scrolls with the list. If you switch tasks mid-session, the task selected when the timer finishes gets the credit.
+- **Choose a task.** Type your first task and press Enter. Use **+** to add more. Select a title to highlight the active task in place, then press **Start**. If you switch tasks mid-session, the task selected when the timer finishes gets the credit.
+- **Reorder tasks.** Drag the handle to the left of a checkbox or choose **Move up** or **Move down** from the **⋯** menu. Fokusin remembers the order within each group after a refresh. Check a task to move it to the end of **Completed**. Uncheck it to move it to the end of **Todo**.
 - **Set your Daily Mission.** Use the pencil to change the default goal of eight sessions to any value from 1 to 50. Progress resets at local midnight. Your target carries over.
 - **Reset a session count.** Open a task’s **⋯** menu and choose **Reset sessions**. This also works for completed tasks. It leaves the timer, Daily Mission, and Auto Journey progress intact.
 - **Make room for more tasks.** Use the diagonal arrows beside the Tasks and Music tabs to hide Daily Mission and the music visualizer. Both tabs share this setting until you refresh.
-- **Fold the list.** The arrow beside **+** hides or shows all tasks, including the active task and the **Completed** group. Select **+** to reopen the list and add a task.
+- **Fold the list.** Select **Todo** or **Completed** to show or hide that group. The arrow beside **+** folds the entire list. Select **+** to open the list and **Todo** together. Switching tabs keeps each group as you left it. After a refresh, **Todo** is open and **Completed** is closed.
 
 <details>
 <summary>See Daily Mission, task actions, and the expanded and collapsed lists</summary>

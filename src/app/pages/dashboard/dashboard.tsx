@@ -74,12 +74,14 @@ function DashboardTabs({ reduced }: { reduced: boolean }) {
           {expanded ? <Minimize2 size={18} /> : <Maximize2 size={18} />}
         </button>
       </div>
-      <Tabs.Content forceMount value="tasks" className={`${content} flex flex-col`}>
-        <motion.div className="shrink-0 overflow-hidden" initial={false} inert={expanded}
-          animate={{ height: expanded ? 0 : 'auto', opacity: expanded ? 0 : 1 }}>
-          <DailyMission reduced={reduced} />
+      <Tabs.Content forceMount value="tasks" asChild>
+        <motion.div layoutScroll className={`${content} flex flex-col`}>
+          <motion.div className="shrink-0 overflow-hidden" initial={false} inert={expanded}
+            animate={{ height: expanded ? 0 : 'auto', opacity: expanded ? 0 : 1 }}>
+            <DailyMission reduced={reduced} />
+          </motion.div>
+          <TaskPanel />
         </motion.div>
-        <TaskPanel />
       </Tabs.Content>
       <Tabs.Content forceMount value="music" asChild>
         <motion.div layoutScroll className={content}>

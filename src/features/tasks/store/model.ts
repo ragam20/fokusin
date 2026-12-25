@@ -35,6 +35,21 @@ export function taskSlice(input?: Partial<Tasks>): Tasks {
     activeId: tasks.find((t) => !t.completed && t.id === input?.activeId)?.id ?? null,
   }
 }
+export function reorder(tasks: Task[], completed: boolean, orderedIds: string[]): Task[] {
+  // Use the latest task data and ignore stale orders if group membership changed in another tab.
+  const group = new Map(tasks.filter((t) => t.completed === completed).map((t) => [t.id, t]))
+  if (group.size !== orderedIds.length) return tasks
+  const result = tasks.slice()
+  let next = 0
+  for (const [index, t] of tasks.entries()) {
+    if (t.completed !== completed) continue
+    const item = group.get(orderedIds[next++])
+    if (!item) return tasks
+    result[index] = item
+    group.delete(item.id)
+  }
+  return result
+}
 export type TaskAction = 'save' | 'toggle' | 'delete' | 'select' | 'credit' | 'resetSessions'
 export function edit(
   { tasks, activeId }: Tasks,
@@ -50,20 +65,20 @@ export function edit(
   const target = tasks.find((t) => t.id === key)
   if (!target) return { tasks, activeId }
   if (action === 'select' && !target.completed) activeId = activeId === key ? null : target.id
-  if ((action === 'toggle' || action === 'delete') && activeId === key) activeId = null
+  if (action === 'toggle' || action === 'delete') {
+    const remaining = tasks.filter((t) => t !== target)
+    if (action === 'toggle') remaining.push({ ...target, completed: !target.completed })
+    return { tasks: remaining, activeId: activeId === key ? null : activeId }
+  }
   return {
     activeId,
-    tasks: tasks
-      .filter((t) => action !== 'delete' || t !== target)
-      .map((t) => {
-        if (t === target) {
-          if (action === 'save' && title) return { ...t, title }
-          if (action === 'toggle') return { ...t, completed: !t.completed }
-          if (action === 'resetSessions') return { ...t, completedPomodoros: 0 }
-          if (action === 'credit' && !t.completed)
-            return { ...t, completedPomodoros: t.completedPomodoros + 1 }
-        }
-        return t
-      }),
+    tasks: tasks.map((t) => {
+      if (t !== target) return t
+      if (action === 'save' && title) return { ...t, title }
+      if (action === 'resetSessions') return { ...t, completedPomodoros: 0 }
+      if (action === 'credit' && !t.completed)
+        return { ...t, completedPomodoros: t.completedPomodoros + 1 }
+      return t
+    }),
   }
 }

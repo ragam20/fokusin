@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 92">
+  <defs>
+    <linearGradient id="shell">
+      <stop stop-color="#405074"/><stop offset=".14" stop-color="#c0d3ee"/>
+      <stop offset=".3" stop-color="#fffdee"/><stop offset=".47" stop-color="#a7b8d7"/>
+      <stop offset=".73" stop-color="#354263"/><stop offset=".93" stop-color="#778baa"/>
+      <stop offset="1" stop-color="#e0ecff"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".35" cy=".15" r=".89">
+      <stop stop-color="#e9faff"/><stop offset=".22" stop-color="#95b2ff" stop-opacity=".85"/>
+      <stop offset=".6" stop-color="#5141ae" stop-opacity=".64"/>
+      <stop offset=".86" stop-color="#1f1659" stop-opacity=".92"/><stop offset="1" stop-color="#a78bfa"/>
+    </radialGradient>
+    <linearGradient id="keel" x2="0" y2="1">
+      <stop stop-color="#172449"/><stop offset=".4" stop-color="#0a0c29"/>
+      <stop offset=".85" stop-color="#533990"/><stop offset="1" stop-color="#dabaff"/>
+    </linearGradient>
+    <radialGradient id="field">
+      <stop stop-color="#fff"/><stop offset=".28" stop-color="#e3cdff"/>
+      <stop offset=".62" stop-color="#915aff" stop-opacity=".66"/><stop offset="1" stop-color="#924aff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="lights" gradientUnits="userSpaceOnUse" x1="0" x2="90" spreadMethod="repeat">
+      <stop stop-color="#8754fa"/><stop offset=".16" stop-color="#b995ff"/>
+      <stop offset=".45" stop-color="white"/><stop offset=".59" stop-color="#fef6ff"/>
+      <stop offset=".84" stop-color="#a077ff"/><stop offset="1" stop-color="#8754fa"/>
+      <animateTransform attributeName="gradientTransform" type="translate" from="0" to="90" dur="1.4s" repeatCount="indefinite"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Glass dome and its reflection -->
+  <path fill="url(#glass)" stroke="#b3ceff" stroke-width="3" d="M76 41C85-9 167-9 176 41Z"/>
+  <path fill="#f0fdff" d="M87 29Q99 5 129 8q-24 2-32 18Z"/>
+  <path fill="#c7dfff" opacity=".6" d="M154 14q12 16 9 23l9 1q-5-17-18-24Z"/>
+  <ellipse cx="126" cy="36" rx="50" ry="8" fill="url(#field)"/>
+
+  <!-- Layered titanium rim and recessed running lights -->
+  <path fill="url(#keel)" stroke="#927ace" stroke-width="2" d="M4 55h244q-17 16-85 20l-12 7h-50l-12-7Q21 71 4 55Z"/>
+  <path fill="url(#shell)" d="M4 51Q31 38 74 35l7-5q45 7 90 0l7 5q43 3 70 16-122 24-244 0Z"/>
+  <path fill="#27304e" d="M48 41Q126 51 204 41l-18-4q-60 8-120 0Z"/>
+  <path fill="#cdbfff" d="M75 36q51 8 102 0l-3-3q-48 7-96 0Z"/>
+  <path fill="none" stroke="#53668a" stroke-width="2" d="m67 44-16 12m38-10-9 12m83-12 9 12m13-14 16 12"/>
+  <path fill="#100f29" stroke="#d1dfff" stroke-width="2" d="M3 50q123 17 246 0v7Q126 83 3 57Z"/>
+  <path fill="none" stroke="url(#lights)" stroke-width="7" stroke-dasharray="5 13" stroke-linecap="round"
+    d="M15 55q111 19 222 0"/>
+  <path d="M15 60q111 24 222 0" stroke="#bb96ff" stroke-width="2" fill="none"/>
+  <ellipse cx="126" cy="78" rx="58" ry="14" fill="url(#field)">
+    <animate attributeName="opacity" values=".64;1;.64" dur="2s" repeatCount="indefinite"/>
+  </ellipse>
+  <ellipse cx="126" cy="78" rx="23" ry="3" fill="#f6efff"/>
+</svg>

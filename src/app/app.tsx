@@ -23,11 +23,11 @@ export function App() {
       reducedMotion={reduced ? 'always' : 'never'}
       transition={{ duration: reduced ? 0 : 0.24 }}
     >
-      <div className="group/app relative isolate min-h-svh overflow-clip" data-mode={mode} data-status={status}
+      <div className="group/app relative isolate min-h-svh overflow-clip [--header-height:clamp(76px,10svh,104px)] stacked:[--header-height:74px]"
+        data-mode={mode} data-status={status}
         data-reduced={reduced} data-timer-view={timerView}>
         <header className="
-          flex h-[clamp(76px,10svh,104px)] items-center justify-between px-[max(4.5vw,(100vw-1500px)/2)]
-          stacked:h-[74px]
+          flex h-(--header-height) items-center justify-between px-[max(4.5vw,(100vw-1500px)/2)]
         ">
           <div className="
             flex items-center gap-2.5 font-heading text-[28px] font-[650] tracking-[-1.2px] text-white

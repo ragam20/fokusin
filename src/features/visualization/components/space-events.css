@@ -25,90 +25,97 @@
   0%, 32%, 100% { opacity: 0; }
   17% { opacity: 1; }
 }
-.starfighter {
-  --dip: min(8svh, 7vw);
-  top: clamp(110px, var(--altitude), 190px);
-  animation: crossing cubic-bezier(.35,.26,.79,.54) both, descent linear both;
+.flyby-station {
+  width: clamp(64px, 6.4vw, 88px);
+  aspect-ratio: 216 / 128;
+  top: max(calc(var(--header-height) / 2 + 26px), var(--entry));
+  background-image: url('../../../assets/images/station.svg');
+  filter: drop-shadow(0 0 4px #42c3ff4d);
+}
+.flyby-station[data-near='true'] { --drift: 6svh; }
+@keyframes flyby {
+  from { transform: translateX(-100%); opacity: 0; }
+  12%, 88% { opacity: .85; }
+  to { transform: translate(100vw, var(--drift, 10svh)); opacity: 0; }
+}
+
+/* The lower lane sits between the 44px header controls and the timer tabs. */
+.flyby-ship, .flyby-ufo {
+  top: calc(var(--header-height) * .75 + 26px - var(--lift, 0px));
+  translate: 0 -50%;
+}
+.flyby[data-near='true'] { --lift: 6px; }
+.flyby-ship {
+  --fighter: url('../../../assets/images/cruiser.svg');
+  width: clamp(88px, 8.5vw, 112px);
+  aspect-ratio: 360 / 84;
+  background-image: var(--fighter);
+  animation-name: crossing;
+  animation-timing-function: cubic-bezier(.35,.18,.76,.52);
+}
+/* At 92px of header height, there are 24px above the buttons. */
+@media (min-width: 901px) and (min-height: 920px) {
+  .flyby-ship[data-upper='true'] {
+    top: calc(var(--header-height) / 4 - 11px);
+    width: clamp(72px, 8svh, 88px);
+  }
 }
 @keyframes crossing {
-  from { translate: -100% 0; }
-  to { translate: 105vw 0; }
+  from { transform: translateX(-100%); }
+  to { transform: translateX(calc(100vw + 100%)); }
 }
-@keyframes descent {
-  0% { transform: translateY(0); animation-timing-function: ease-out; }
-  52% { transform: translateY(var(--dip)); animation-timing-function: ease-in; }
-  100% { transform: translateY(0); }
-}
-.fighter-bank, .fighter-hull {
-  animation-duration: inherit;
-}
-.fighter-hull {
-  --fighter: url('../../../assets/images/cruiser.svg');
-  background: var(--fighter) center / contain no-repeat;
-  filter: drop-shadow(0 2px 2px #010923aa);
-}
-.fighter-hull::before, .fighter-hull::after {
+.flyby-ship::before, .flyby-ship::after {
   content: '';
   position: absolute;
-  inset: 0;
-}
-.fighter-hull::before {
-  mask: var(--fighter) center / contain no-repeat;
-  background: linear-gradient(115deg, transparent 40%, #e8ffffbd, transparent 60%) 0 / 300% 100%;
-  animation: canopy-glint linear both;
+  animation-fill-mode: both;
   animation-duration: inherit;
+}
+/* The nozzle is at (12, 52) on the 360 × 84 hull. */
+.flyby-ship::before {
+  right: 96.667%;
+  top: 61.905%;
+  width: 82%;
+  height: 32%;
+  translate: 0 -50%;
+  transform-origin: right center;
+  background: radial-gradient(ellipse 75% 31% at right, white 12%, #89ffff 36%, transparent 95%),
+    radial-gradient(ellipse at right, #3feaff 5%, #247dffad 48%, transparent 72%);
+  filter: drop-shadow(0 0 3px #00c8ffb3);
+  animation-name: thrust;
+  animation-timing-function: ease-in-out;
+}
+@keyframes thrust {
+  0% { transform: scale(.32, .65); opacity: .65; }
+  55% { transform: scale(.62, .8); opacity: .9; }
+  80%, 100% { transform: scale(1.2, 1); opacity: 1; }
+}
+.flyby-ship::after {
+  inset: 0;
+  mask: var(--fighter) center / contain no-repeat;
+  background: linear-gradient(115deg, transparent 42%, #e8ffffbd, transparent 58%) 0 / 300% 100%;
+  animation-name: canopy-glint;
+  animation-timing-function: linear;
 }
 @keyframes canopy-glint {
   0%, 43% { background-position-x: 100%; }
   56%, 100% { background-position-x: 0; }
 }
-.fighter-hull::after {
-  background: radial-gradient(circle at 23% 4%, white, #ff9950 1%, transparent 4%),
-    radial-gradient(circle at 4% 94%, white, #ff9950 1%, transparent 4%);
-  animation: nav-lights 2.4s ease-in-out infinite;
+
+.flyby-ufo {
+  width: clamp(60px, 5.5vw, 78px);
+  aspect-ratio: 252 / 92;
+  background-image: url('../../../assets/images/ufo.svg');
+  filter: drop-shadow(0 2px 4px #9257ff66);
+  animation-name: ufo-pass;
+  animation-timing-function: ease-in-out;
 }
-@keyframes nav-lights {
-  0%, 55%, 100% { opacity: .12; }
-  75% { opacity: 1; }
-}
-/* Anchor each plume at its nozzle in the 320 × 160 hull drawing. */
-.far-engine { right: 82.5%; top: 33.75%; }
-.near-engine { right: 90.3125%; top: 65%; }
-.plasma {
-  position: absolute;
-  width: 85%;
-  height: 13%;
-  translate: 0 -50%;
-  transform-origin: right center;
-  filter: drop-shadow(0 0 3px #0ccfff);
-  animation: thrust ease-in-out both;
-  animation-duration: inherit;
-}
-.plasma::before, .plasma::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, #237dff88 42%, #04e4ff 80%, white);
-  clip-path: polygon(0 48%, 98% 0, 100% 12%, 100% 88%, 98% 100%, 0 52%);
-}
-.plasma::after {
-  inset: 22% 0 22% 42%;
-  background: linear-gradient(90deg, transparent, #c4ffff 68%, white);
-}
-@keyframes thrust {
-  0% { transform: scale(.25, .6); opacity: .45; }
-  36%, 62% { transform: scale(.85, .8); opacity: .8; }
-  78%, 100% { transform: scale(1.8, 1.15); opacity: 1; }
-}
-.flyby-station {
-  width: clamp(78px, 8.5vw, 165px);
-  aspect-ratio: 180 / 110;
-  background-image: url('../../../assets/images/station.svg');
-}
-@keyframes flyby {
-  from { transform: translateX(-100%); opacity: 0; }
-  12%, 88% { opacity: .85; }
-  to { transform: translate(100vw, 10svh); opacity: 0; }
+@keyframes ufo-pass {
+  0% { transform: translateX(-100%); animation-timing-function: ease-out; }
+  40% { transform: translateX(calc(50vw - 50%)); }
+  48%, 64% { transform: translate(calc(50vw - 50%), -2px); }
+  56% { transform: translate(calc(50vw - 50%), 2px); }
+  70% { transform: translateX(calc(50vw - 50%)); animation-timing-function: cubic-bezier(.75, 0, .95, .52); }
+  100% { transform: translateX(100vw); }
 }
 .shower-trail {
   width: clamp(76px, 11vw, 180px);
@@ -152,16 +159,22 @@
   100% { transform: translate(170%, 45%); }
 }
 @media (max-width: 900px) {
-  .starfighter {
-    --dip: min(5vw, 22px);
-    top: calc(158px - var(--dip));
+  .flyby[data-near='true'] { --lift: 4px; }
+  /* The full-width mode tabs leave only 41px of clear sky below the controls. */
+  .flyby-station {
+    width: clamp(48px, 14vw, 54px);
+    top: calc(var(--header-height) + 6px - var(--lift, 0px));
+    translate: 0 -50%;
+    --drift: 3px;
   }
+  .flyby-station[data-near='true'] { --drift: 2px; }
+  .flyby-ship { width: clamp(60px, 17vw, 72px); }
+  .flyby-ufo { width: clamp(48px, 14vw, 58px); }
 }
 @media (max-width: 600px) {
   .flyby-satellite { width: 44px; }
-  .flyby-station { width: 60px; }
   .shower-trail { width: 56px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .flyby-satellite { display: none; }
+  .flyby { display: none; }
 }

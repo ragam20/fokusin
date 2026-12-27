@@ -1,24 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 110">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 216 128">
   <defs>
-    <linearGradient id="steel" x2="0.5" y2="1">
-      <stop stop-color="#e4f4ff"/><stop offset=".38" stop-color="#687fa2"/>
-      <stop offset=".62" stop-color="#263b5b"/><stop offset="1" stop-color="#071529"/>
+    <linearGradient id="steel" x2=".32" y2="1">
+      <stop stop-color="#fdf9e3"/><stop offset=".3" stop-color="#c7e0fc"/>
+      <stop offset=".55" stop-color="#58749c"/><stop offset=".8" stop-color="#233554"/>
+      <stop offset="1" stop-color="#a1c6e6"/>
     </linearGradient>
-    <pattern id="panels" width="6" height="11" patternUnits="userSpaceOnUse">
-      <rect width="6" height="11" fill="#17345b" stroke="#78a5c3" stroke-width=".5"/>
-    </pattern>
-  </defs>
-  <g transform="rotate(15 90 55)">
-    <g stroke="url(#steel)" fill="none">
-      <path stroke-width="5" d="m25 56 130 1M61 17l57 78m-57 0 57-78M42 25l96 62M42 87l96-62"/>
-      <ellipse cx="90" cy="55" rx="57" ry="38" stroke-width="9"/>
-      <ellipse cx="90" cy="55" rx="42" ry="29" stroke-width="4"/>
+    <linearGradient id="panels" x2=".35" y2="1">
+      <stop stop-color="#578ce2"/><stop offset=".4" stop-color="#203e92"/>
+      <stop offset="1" stop-color="#071b45"/>
+    </linearGradient>
+    <radialGradient id="ion">
+      <stop offset=".16" stop-color="#fff"/><stop offset=".32" stop-color="#57efff"/>
+      <stop offset=".54" stop-color="#04ccff" stop-opacity=".65"/><stop offset="1" stop-color="#1e83ff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="beacon">
+      <stop offset=".2" stop-color="#ffffe6"/><stop offset=".4" stop-color="#ffb564"/>
+      <stop offset="1" stop-color="#ff6200" stop-opacity="0"/>
+    </radialGradient>
+    <g id="wing">
+      <path fill="url(#steel)" d="M-91-6h36V6h-36Z"/>
+      <path fill="url(#panels)" stroke="#93b6e1" stroke-width="2" d="M-102-31h13v62h-13zm18 0h13v62h-13Z"/>
+      <path stroke="#7e9ada" stroke-width="1.5" d="M-102-16h31m-31 16h31m-31 16h31"/>
+      <path stroke="#ffcc79" stroke-width="3" d="M-103 0h36"/>
     </g>
-    <ellipse cx="90" cy="54" rx="59" ry="39" stroke="#9cdfff" fill="none" stroke-dasharray="4 6" stroke-width="2"/>
-    <path fill="url(#panels)" stroke="#7892b8" d="M7 34h10v44H7zm13 0h10v44H20zm130 0h10v44h-10zm13 0h10v44h-10z"/>
-    <path fill="url(#steel)" d="M58 48h18V36h28v12h18v14h-18v13H76V62H58z"/>
-    <circle cx="90" cy="55" r="12" fill="#102341" stroke="#8abbd5" stroke-width="2"/>
-    <circle cx="90" cy="55" r="5" fill="#62d5f8"/>
-    <path stroke="#ffb581" stroke-width="3" d="M49 39h5m73 32h5M86 12h8"/>
+  </defs>
+
+  <g transform="translate(108 64) rotate(-11)">
+    <use href="#wing"/>
+    <use href="#wing" transform="scale(-1 1)"/>
+    <path stroke="#b3c6dd" stroke-width="2.5" d="M-17-23v-36M-24-27v-25M20 25v35"/>
+    <path stroke="#ffb564" stroke-width="5" d="M-21-56h8M16 56h8"/>
+
+    <!-- The rotor turns in the plane of the tilted ring. -->
+    <g transform="scale(1 .78)" fill="none">
+      <circle cy="8" r="56" stroke="#142638" stroke-width="17"/>
+      <circle cy="8" r="61" stroke="#6fc5fb" stroke-width="3"/>
+      <circle r="56" stroke="url(#steel)" stroke-width="17"/>
+      <circle r="48" stroke="#a3ecff" stroke-width="2"/>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="12s" repeatCount="indefinite"/>
+        <path stroke="url(#steel)" stroke-width="8" d="M0-52V52M-45-26l90 52m-90 0 90-52"/>
+        <circle r="56" stroke="#122238" stroke-width="9" stroke-dasharray="23 6.32"/>
+        <circle r="56" stroke="#70f5ff" stroke-width="4" stroke-dasharray="16 13.32"/>
+        <path stroke="#edf9ff" stroke-width="13" d="M-8-56H8M-8 56H8"/>
+        <path stroke="#ffb564" stroke-width="6" d="M-8-56H8M-8 56H8"/>
+      </g>
+    </g>
+
+    <!-- Fixed docking hub and alternating navigation lights -->
+    <path fill="url(#steel)" stroke="#99b5d0" stroke-width="2" d="M-43-9h23l10-13h20L20-9h23V9H20L10 22h-20L-20 9h-23Z"/>
+    <path stroke="#243751" stroke-width="5" d="M-35-9V9m70-18V9"/>
+    <circle r="19" fill="#122339" stroke="#e4f7ff" stroke-width="3"/>
+    <circle r="13" fill="#056493" stroke="#49eaff" stroke-width="3"/>
+    <circle r="40" fill="url(#ion)">
+      <animate attributeName="opacity" values=".22;1;.22" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <circle r="5" fill="white"/>
+    <circle cx="-63" r="11" fill="url(#beacon)">
+      <animate attributeName="opacity" values=".16;1;.16;.16" keyTimes="0;.12;.24;1" dur="2s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="63" r="11" fill="url(#beacon)">
+      <animate attributeName="opacity" values=".16;1;.16;.16" keyTimes="0;.12;.24;1" begin="-1s" dur="2s" repeatCount="indefinite"/>
+    </circle>
   </g>
 </svg>

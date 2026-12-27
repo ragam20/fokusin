@@ -119,11 +119,15 @@ export const setDailyTarget = (target: number) =>
   commit(({ dailyMission }, now) => ({
     dailyMission: restoreMission({ ...dailyMission, target }, now),
   }))
-export function control(action: Action) {
+export async function control(action: Action) {
   const expected = useStore.getState().timer.sessionId
-  return commit(({ timer, settings }, now) => ({
-    timer: transition(timer, action, settings, now, expected),
-  }))
+  let change: { previous: TimerState; next: TimerState } | undefined
+  await commit(({ timer, settings }, now) => {
+    const next = transition(timer, action, settings, now, expected)
+    if (next !== timer) change = { previous: timer, next }
+    return { timer: next }
+  })
+  return change
 }
 export const task = (action: TaskAction, key?: string, title?: string) =>
   commit((s) => edit(s, action, key, title))

@@ -20,13 +20,14 @@ const labels = {
   interval: 'Long break interval',
   autoBreak: 'Automatically start breaks',
   autoFocus: 'Automatically start focus',
+  buttonSounds: 'Timer button sounds',
   sound: 'Notification sound',
   desktopNotifications: 'Desktop notifications',
   three: '3D visualization',
   spaceEvents: 'Random space events',
   reduce: 'Reduce motion',
 }
-const switches = ['autoBreak', 'autoFocus', 'sound', 'desktopNotifications', 'three', 'spaceEvents', 'reduce'] as const
+const switches = ['autoBreak', 'autoFocus', 'buttonSounds', 'sound', 'desktopNotifications', 'three', 'spaceEvents', 'reduce'] as const
 
 function DesktopNotifications({ enabled }: { enabled: boolean }) {
   const [permission, setPermission] = useState(notificationPermission)
@@ -79,7 +80,7 @@ export function SettingsDialog() {
       </DialogTrigger>
       <DialogContent>
         <DialogTitle>Settings</DialogTitle>
-        <form className="mt-[15px]"
+        <form className="mt-[15px] phone:[&>label]:min-h-11"
           onSubmit={(e) => {
             e.preventDefault()
             const data = new FormData(e.currentTarget)

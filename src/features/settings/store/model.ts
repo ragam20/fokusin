@@ -8,6 +8,7 @@ export const defaults = {
   interval: 4,
   autoBreak: false,
   autoFocus: false,
+  buttonSounds: true,
   sound: true,
   desktopNotifications: false,
   timerView: 'full' as TimerView,
@@ -29,6 +30,8 @@ export function restoreSettings(input: (Partial<Settings> & { compactTimer?: boo
     const v = input?.[k]
     if (typeof v === 'boolean') result[k] = v
   }
+  // Keep existing users who muted the timer silent until they opt in.
+  result.buttonSounds = typeof input?.buttonSounds === 'boolean' ? input.buttonSounds : result.sound
   return result
 }
 export const settingsSlice = { settings: defaults }

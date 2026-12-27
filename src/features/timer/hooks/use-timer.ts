@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useStore, reconcile } from '@/app/store'
 import alarm from '@/assets/audio/freesound_community-sci-fi-alarm-95054.mp3'
 import door from '@/assets/audio/freesound_community-sci-fi-door-14782.mp3'
+import { createButtonSound, type ButtonSound } from '../utils/button-sounds'
 import { watchNotificationFocus } from '../utils/desktop-notifications'
 import { remaining, type TimerMode } from '@/features/timer/utils/engine'
 
@@ -28,14 +29,23 @@ function unlock() {
   if (audio.state === 'suspended') void audio.resume()
 }
 
-function playNotification(finishedMode: TimerMode) {
-  if (audio?.state !== 'running' || !useStore.getState().settings.sound) return
-  const buffer = sounds.get(finishedMode === 'focus' ? alarm : door)
-  if (!buffer) return
+function play(buffer: AudioBuffer | undefined) {
+  if (!audio || !buffer) return
   const source = audio.createBufferSource()
   source.buffer = buffer
   source.connect(audio.destination)
   source.start()
+}
+
+function playNotification(finishedMode: TimerMode) {
+  if (audio?.state !== 'running' || !useStore.getState().settings.sound) return
+  play(sounds.get(finishedMode === 'focus' ? alarm : door))
+}
+
+export function playButtonSound(sound: ButtonSound) {
+  if (!audio || !useStore.getState().settings.buttonSounds) return
+  if (!sounds.has(sound)) sounds.set(sound, createButtonSound(audio, sound))
+  play(sounds.get(sound))
 }
 
 export function useTimer() {
@@ -59,12 +69,14 @@ export function useTimer() {
     window.addEventListener('focus', sync)
     document.addEventListener('visibilitychange', sync)
     window.addEventListener('pointerdown', unlock)
+    window.addEventListener('click', unlock)
     window.addEventListener('keydown', unlock)
     return () => {
       window.removeEventListener('storage', storage)
       window.removeEventListener('focus', sync)
       document.removeEventListener('visibilitychange', sync)
       window.removeEventListener('pointerdown', unlock)
+      window.removeEventListener('click', unlock)
       window.removeEventListener('keydown', unlock)
     }
   }, [])

@@ -2,8 +2,8 @@ import { RotateCcw, SkipForward, Play, Pause, Crosshair, Coffee, Moon } from 'lu
 import { useRef, useState } from 'react'
 import { AnimatePresence, motion } from 'motion/react'
 import { control, useStore } from '@/app/store'
-import type { useTimer } from '@/features/timer/hooks/use-timer'
-import { modes } from '@/features/timer/utils/engine'
+import { playButtonSound, type useTimer } from '@/features/timer/hooks/use-timer'
+import { modes, type TimerMode } from '@/features/timer/utils/engine'
 import { Reactor } from '@/features/visualization/components/reactor'
 import { DigitalTimer } from './digital-timer'
 import { LaunchSmoke, type LaunchAction } from './launch-smoke'
@@ -23,6 +23,7 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
   const { mode, status, cycleFocusSessions: count } = timer
   const running = status === 'running'
   const flash = useRef<HTMLSpanElement>(null)
+  const [sweepSession, setSweepSession] = useState<string>()
   const [burst, setBurst] = useState<{ id: number; action: LaunchAction } | null>(null)
   const action = running ? 'Pause' : status === 'paused' ? 'Resume' : 'Start'
   const { timerView } = settings
@@ -30,6 +31,14 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
   const digital = timerView === 'timerOnly' || timerView === 'flip'
   const active = tasks.find((t) => t.id === activeId)
   const state = running ? (mode === 'focus' ? 'Focusing' : 'Resting') : status === 'paused' ? 'Paused' : 'Ready'
+
+  async function switchMode(target: TimerMode | 'skip') {
+    const change = await control(target)
+    if (!change || change.previous.mode === change.next.mode) return
+    if (!reduced) setSweepSession(change.next.sessionId)
+    playButtonSound(change.next.mode)
+  }
+
   return (
     <section className="relative flex flex-col items-center stacked:w-full" aria-label="Focus timer">
       <div className="
@@ -43,11 +52,14 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
               relative isolate h-[41px] flex-1 rounded-[inherit] text-[14px] font-[550] whitespace-nowrap
               text-[#b1bfd4] first:flex-[.84] hover:text-accent aria-pressed:text-accent phone:h-[42px]
               phone:gap-1.5 phone:text-[13px] tiny:[&_svg]:hidden
-            " key={m} aria-pressed={m === mode} onClick={() => control(m)}>
+            " key={m} aria-pressed={m === mode} onClick={() => switchMode(m)}>
               {m === mode && <motion.span className="
                 absolute inset-0 -z-10 rounded-[inherit] bg-[color-mix(in_srgb,var(--accent)_14%,#09111e)]
                 shadow-[inset_0_0_0_1px_color-mix(in_srgb,var(--accent)_38%,transparent)]
               " layoutId="mode" />}
+              {m === mode && sweepSession === timer.sessionId && (
+                <span className="mode-sweep" aria-hidden="true" onAnimationEnd={() => setSweepSession(undefined)} />
+              )}
               <Icon size={16} />
               {labels[m]}
             </button>
@@ -124,8 +136,10 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
           aria-label={action}
           whileTap={reduced ? undefined : { scale: 0.96 }}
           whileHover={reduced ? undefined : { y: -2 }}
-          onClick={(event) => {
-            void control(running ? 'pause' : 'start')
+          onClick={async (event) => {
+            const change = await control(running ? 'pause' : 'start')
+            if (!change) return
+            if (!running) playButtonSound(change.previous.status === 'paused' ? 'resume' : 'start')
             if (reduced) return
             setBurst({ id: event.timeStamp, action })
             flash.current?.animate(
@@ -154,7 +168,7 @@ export function TimerPanel({ reduced, timer, display, progress, pulse }: Props) 
             </AnimatePresence>
           </span>
         </motion.button>
-        <button className={auxControl} aria-label="Skip phase" title="Skip phase" onClick={() => control('skip')}>
+        <button className={auxControl} aria-label="Skip phase" title="Skip phase" onClick={() => switchMode('skip')}>
           <SkipForward size={21} />
         </button>
       </div>
